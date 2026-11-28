@@ -1,8 +1,5 @@
 :root {
   --sample-scale: 1;
-  /* Matches --sidebar-width (global.css) so .type-detail__info-fulltext
-     and -subtext line up horizontally with the About nav link. */
-  --slide-margin: var(--sidebar-width);
 }
 
 body {
@@ -390,15 +387,26 @@ body {
 /* ==========================================================================
    Information Slide
    ========================================================================== */
+.type-detail__info-fulltext,
+.type-detail__info-subtext {
+  /* rem/vw (not ch) so the two blocks resolve to the exact same pixel
+     width and stay left-aligned as a group, even though they're different
+     font-sizes below — ch is relative to each element's own font-size,
+     which would make the two widths diverge. The clamp()'s vw middle term
+     scales the column with the viewport (narrower on tablets), capped at
+     55rem so info-fulltext (1.3rem) never runs past ~14 words/line on
+     wide desktops; the outer calc() is just a side-margin floor for
+     viewports narrower than the clamp min. */
+  width: min(calc(100% - 4rem), clamp(24rem, 45vw, 55rem));
+}
+
 .type-detail__info-fulltext {
-  width: calc(100% - 5 * var(--slide-margin));
   color: var(--primary-grey);
   font-size: 1.3rem;
   line-height: 1.5;
 }
 
 .type-detail__info-subtext {
-  width: calc(100% - 5 * var(--slide-margin));
   margin-top: 2rem;
   color: var(--secondary-grey);
   font-size: 1.1rem;
@@ -508,7 +516,6 @@ button:hover {
 @media (max-width: 850px) {
   :root {
     --sample-scale: 0.5;
-    --slide-margin: 1.5rem;
   }
 
   .type-detail__nav {
