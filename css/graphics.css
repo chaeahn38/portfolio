@@ -87,9 +87,13 @@
     gap: 1rem;
   }
 
-  /* No hover on touch — tapping would just follow a non-existent link, so
-     the image preview isn't reachable here; only the text list shows. */
-  .graphics-preview {
-    display: none;
+  /* No hover on touch, but the click handler in js/script.js still fires on
+     tap — same centered-behind-the-grid preview as desktop, just a bit
+     bigger since the viewport itself is narrower. Nudged down from true
+     center so it sits lower on the page. */
+  .graphics-preview img {
+    max-width: 80vw;
+    max-height: 60vh;
+    margin-top: 10vh;
   }
 }
