@@ -528,6 +528,16 @@ button:hover {
     --sample-scale: 0.5;
   }
 
+  /* Touch-drag on the sample text otherwise brings up iOS's selection
+     magnifier/callout (user-select: none alone doesn't suppress it) —
+     harmless since it's just specimen text, but distracting to trigger
+     by accident while scrolling past it. */
+  .type-detail__sample-text {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
   .type-detail__nav {
     display: none;
   }
