@@ -12,6 +12,7 @@
   /* Fixed at 60rem until the viewport outgrows it (~1920px, where 50vw
      first exceeds 60rem), then grows with the viewport up to 100rem. */
   width: clamp(60rem, 80vw, 150rem);
+  gap: 1rem;
 }
 
 /* ==========================================================================
@@ -21,13 +22,15 @@
 .type-grid__card {
   display: grid;
   grid-template-columns: 22rem 1fr;
-  /* Each custom webfont has inconsistent internal metrics, so CSS's own
-     align-items: baseline lines up wildly per font — .type-grid__meta
-     instead starts here and gets nudged to the name's real rendered
-     baseline in JS (see js/font-hover.js). */
-  align-items: start;
+  /* .type-grid__name's font-size varies a lot per typeface (clamp up to
+     6rem for Score) — a fixed height + center alignment keeps every row
+     the same height instead of each one growing to fit its own name. */
+  align-items: center;
+  height: 5rem;
+  width: 16rem;
   gap: 1.5rem;
   padding: 0.5rem 0.5rem;
+  border: 1px solid black;
 }
 
 /* .type-grid__card is itself the <a> — override global.css's a:hover color
@@ -38,13 +41,7 @@
 }
 
 .type-grid__meta {
-  grid-column: 2;
-  margin: 0;
-  font-family: "Actosk", monospace;
-  font-weight: 300;
-  font-size: 0.7rem;
-  color: var(--tertiary-grey);
-  white-space: nowrap;
+  display: none;
 }
 
 .type-grid__name {
@@ -56,6 +53,11 @@
   font-family: var(--typeface-font, inherit);
   margin: 0;
   white-space: nowrap;
+  /* Per-card baseline nudge: each custom webfont sits differently within
+     its line box, so centering them all the same way can look off by eye.
+     Set --name-shift: <length> (e.g. "0.3rem" or "-0.2rem") in the card's
+     inline style to correct just that one typeface. */
+  transform: translateY(var(--name-shift, 0px));
 }
 
 /* ==========================================================================
@@ -75,18 +77,7 @@
     padding: 1rem 0;
   }
 
-  .type-grid__meta {
-    grid-column: 1;
-    font-size: 0.6rem;
-  }
-
   .type-grid__name {
     font-size: var(--typeface-size, clamp(1.5rem, 2rem + 5vw, 3rem));
-  }
-}
-
-@media (max-width: 480px) {
-  .type-grid__meta {
-    font-size: 0.6rem;
   }
 }
