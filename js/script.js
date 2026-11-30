@@ -687,3 +687,111 @@ document.addEventListener("mouseout", (e) => {
   const preview = document.getElementById("header__type-preview");
   if (preview) preview.hidden = true;
 });
+
+// Graphics index (graphics.html only): hovering/focusing a .graphics-grid__item
+// shows its image(s) full-size in #graphics-preview, centered over the page —
+// one image via data-img, several via data-images="a.jpg,b.jpg,c.jpg".
+// Clicking the item (or the preview image itself) cycles through that
+// item's own images only, looping back to its first — it never spills over
+// into the next item. Clicking a *different* item switches straight to that
+// item's first image. A click also "pins" the preview open, so it no longer
+// closes when the mouse leaves — hover alone no longer changes or hides it
+// once pinned; only another click (on a grid item or the image) does.
+// Delegated on document for the same reason as the typefaces preview above —
+// mouseover/mouseout bubble, so closest() matches a button from anywhere
+// inside it; focusin/focusout cover keyboard and touch (no real hover there).
+function graphicsImages(button) {
+  if (button.dataset.images) return button.dataset.images.split(",").map((s) => s.trim());
+  if (button.dataset.img) return [button.dataset.img];
+  return [];
+}
+
+const graphicsItems = Array.from(document.querySelectorAll(".graphics-grid__item"));
+let graphicsItemIndex = -1;
+let graphicsImgIndex = 0;
+let graphicsPinned = false;
+
+// "1/3"-style counter on every item (single-image items just show "1/1"),
+// kept in sync with whichever image is currently showing.
+function updateSlideNum(button, index, total) {
+  let el = button.querySelector(".graphics-grid__slide-num");
+  if (!el) {
+    el = document.createElement("span");
+    el.className = "graphics-grid__slide-num";
+    button.appendChild(el);
+  }
+  el.textContent = `${index + 1}/${total}`;
+}
+
+graphicsItems.forEach((button) => updateSlideNum(button, 0, graphicsImages(button).length));
+
+function renderGraphicsPreview() {
+  const button = graphicsItems[graphicsItemIndex];
+  const images = button && graphicsImages(button);
+  if (!button || !images || !images.length) return;
+  const preview = document.getElementById("graphics-preview");
+  const img = document.getElementById("graphics-preview__img");
+  if (!preview || !img) return;
+  img.src = images[graphicsImgIndex];
+  img.alt = button.querySelector(".graphics-grid__title")?.textContent || "";
+  preview.classList.add("active");
+  updateSlideNum(button, graphicsImgIndex, images.length);
+}
+
+function hideGraphicsPreview() {
+  const preview = document.getElementById("graphics-preview");
+  if (preview) preview.classList.remove("active");
+}
+
+function showGraphicsItem(button) {
+  graphicsItemIndex = graphicsItems.indexOf(button);
+  graphicsImgIndex = 0;
+  renderGraphicsPreview();
+}
+
+document.addEventListener("mouseover", (e) => {
+  if (graphicsPinned) return;
+  const button = e.target.closest(".graphics-grid__item");
+  if (button) showGraphicsItem(button);
+});
+
+document.addEventListener("mouseout", (e) => {
+  if (graphicsPinned) return;
+  const button = e.target.closest(".graphics-grid__item");
+  if (!button || button.contains(e.relatedTarget)) return;
+  hideGraphicsPreview();
+});
+
+document.addEventListener("focusin", (e) => {
+  if (graphicsPinned) return;
+  const button = e.target.closest(".graphics-grid__item");
+  if (button) showGraphicsItem(button);
+});
+
+document.addEventListener("focusout", (e) => {
+  if (graphicsPinned) return;
+  const button = e.target.closest(".graphics-grid__item");
+  if (!button || button.contains(e.relatedTarget)) return;
+  hideGraphicsPreview();
+});
+
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(".graphics-grid__item");
+  const onPreviewImg = e.target.closest("#graphics-preview__img");
+  if (!button && !onPreviewImg) return;
+  if (graphicsItems.length === 0) return;
+
+  graphicsPinned = true;
+
+  if (button && graphicsItems.indexOf(button) !== graphicsItemIndex) {
+    // A different item than the one currently shown: switch to it.
+    showGraphicsItem(button);
+    return;
+  }
+
+  // Same item again, or the preview image itself: step to the next image,
+  // looping back to this item's first — never spilling into another item.
+  const images = graphicsImages(graphicsItems[graphicsItemIndex]);
+  graphicsImgIndex = (graphicsImgIndex + 1) % images.length;
+  renderGraphicsPreview();
+});

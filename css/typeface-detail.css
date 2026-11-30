@@ -2,6 +2,16 @@
   --sample-scale: 1;
 }
 
+/* "Edit sample" (type-slides.js's contenteditable toggle) is disabled for
+   now, but stays visible rather than hidden — grayed out and inert instead,
+   so it reads as present-but-unavailable. pointer-events: none blocks the
+   click (and the hover cursor) that would otherwise toggle it. */
+.type-detail__edit-btn {
+  color: var(--tertiary-grey);
+  cursor: default;
+  pointer-events: none;
+}
+
 body {
   margin: 0;
 }
@@ -402,14 +412,14 @@ body {
 
 .type-detail__info-fulltext {
   color: var(--primary-grey);
-  font-size: 1.3rem;
+  font-size: 1.17rem;
   line-height: 1.5;
 }
 
 .type-detail__info-subtext {
   margin-top: 2rem;
   color: var(--secondary-grey);
-  font-size: 1.1rem;
+  font-size: 0.99rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -472,7 +482,7 @@ button {
   border: none;
   color: inherit;
   text-align: left;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   line-height: 1.6;
   cursor: pointer;
 }
@@ -482,7 +492,7 @@ button:hover {
 }
 
 .type-detail__nav button {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
 }
 
 .type-detail__nav button.active {

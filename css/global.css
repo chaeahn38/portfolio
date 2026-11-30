@@ -32,7 +32,7 @@ body {
   grid-template-columns: var(--sidebar-width) 1fr;
   grid-template-rows: auto 1fr;
   align-items: start;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   margin: 0.5rem;
   background: var(--bg);
   color: var(--fg);
@@ -213,81 +213,6 @@ svg#canvas {
   stroke: var(--fg) !important;
 }
 
-/* ==========================================================================
-   Access Gate (js/access-gate.js) — pre-launch password prompt for pages
-   not ready for public viewing. See the comment at the top of that file for
-   what this can and can't actually protect.
-   ========================================================================== */
-
-.access-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: var(--bg);
-  color: var(--fg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.access-gate__form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  text-align: center;
-}
-
-.access-gate__form input {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  font-family: "Actosk", sans-serif;
-  font-weight: 300;
-  font-size: max(0.9rem, 16px);
-  width: 14rem;
-  padding: 0 0 0.4rem;
-  border: none;
-  border-bottom: 1px solid var(--fg);
-  border-radius: 0;
-  background: none;
-  color: var(--fg);
-  text-align: center;
-  box-shadow: none;
-}
-
-.access-gate__form input:focus {
-  outline: none;
-  border-bottom-color: var(--tertiary-grey);
-}
-
-.access-gate__form input::placeholder {
-  color: var(--tertiary-grey);
-  opacity: 1;
-}
-
-.access-gate__form button {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  font-family: "Actosk", sans-serif;
-  font-weight: 300;
-  font-size: 0.8rem;
-  background: none;
-  border: none;
-  border-radius: 0;
-  color: var(--fg);
-  cursor: pointer;
-}
-
-.access-gate__form button:hover {
-  color: var(--tertiary-grey);
-}
-
-.access-gate__error {
-  font-size: 0.75rem;
-  color: var(--tertiary-grey);
-}
 
 @media (max-width: 768px) {
   body {
@@ -304,7 +229,7 @@ svg#canvas {
   .header,
   .header__nav,
   .header__about {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     top: 0.5rem;
     grid-column: 1;
     grid-row: 1;

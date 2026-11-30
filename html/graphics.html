@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphics</title>
+    <link rel="stylesheet" href="/css/font-face.css" />
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/graphics.css" />
+</head>
+<body>
+
+    <!-- ============ HEADER: SITE NAV ============ -->
+    <div id="header-placeholder"></div>
+    <script src="/js/include-header.js"></script>
+
+    <!-- ============ MAIN CONTENT ============
+         Each .graphics-grid__item is a numbered index entry (title, credit,
+         category + year). Hover/focus shows its image full-size in
+         #graphics-preview, centered over the page. One image:
+         data-img="path.jpg". Several: data-images="a.jpg,b.jpg,c.jpg" —
+         clicking the button steps to the next image, and from the last one
+         moves on to the next item's first image (see js/script.js).
+         TODO: item 2 is still a placeholder — replace with the real work
+         (images go in asset/graphics/). -->
+    <main class="content">
+        <div class="graphics-grid">
+
+          <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-1-1.png,/asset/graphics/image-1-2.png">
+            <span class="graphics-grid__num">1</span>
+            <span class="graphics-grid__title">Fort-da...</span>
+            <span class="graphics-grid__credit">w/ Cha Uigang, Mudaeruk</span>
+            <span class="graphics-grid__meta">2024, Poster</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-2.png">
+            <span class="graphics-grid__num">2</span>
+            <span class="graphics-grid__title">Film Rolls</span>
+            <span class="graphics-grid__credit">w/ Konkuk University</span>
+            <span class="graphics-grid__meta">2022, Identity</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-3.png">
+            <span class="graphics-grid__num">3</span>
+            <span class="graphics-grid__title">Kaffee</span>
+            <span class="graphics-grid__credit">Self-initiated</span>
+            <span class="graphics-grid__meta">2022, Poster</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-4.png">
+            <span class="graphics-grid__num">4</span>
+            <span class="graphics-grid__title">Prääks Prääks</span>
+            <span class="graphics-grid__credit">w/ Birdcall</span>
+            <span class="graphics-grid__meta">2025, Sticker</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-5.png">
+            <span class="graphics-grid__num">5</span>
+            <span class="graphics-grid__title">Dansungsa</span>
+            <span class="graphics-grid__credit">w/ Korean Film Archive</span>
+            <span class="graphics-grid__meta">2025, Book</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-6.png">
+            <span class="graphics-grid__num">6</span>
+            <span class="graphics-grid__title">Concert Cancel Culture</span>
+            <span class="graphics-grid__credit">w/ Ningen Paper Press</span>
+            <span class="graphics-grid__meta">2024, Book</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-7-1.png,/asset/graphics/image-7-2.png,/asset/graphics/image-7-3.png">
+            <span class="graphics-grid__num">7</span>
+            <span class="graphics-grid__title">Questions with Keywords</span>
+            <span class="graphics-grid__credit">mentored by Julia Born</span>
+            <span class="graphics-grid__meta">2024, Book</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-8-1.jpg,/asset/graphics/image-8-2.png">
+            <span class="graphics-grid__num">8</span>
+            <span class="graphics-grid__title">Artificial Friend OS</span>
+            <span class="graphics-grid__credit">w/ Lim Solmon</span>
+            <span class="graphics-grid__meta">2022, Identity</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-9-1.png,/asset/graphics/image-9-2.png">
+            <span class="graphics-grid__num">9</span>
+            <span class="graphics-grid__title">Score</span>
+            <span class="graphics-grid__credit">mentored by Radim Pesko</span>
+            <span class="graphics-grid__meta">2026, Typeface, Website</span>
+          </button>
+
+           <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-10-1.png,/asset/graphics/image-10-2.png,/asset/graphics/image-10-3.png">
+            <span class="graphics-grid__num">10</span>
+            <span class="graphics-grid__title">Psychological Atlas</span>
+            <span class="graphics-grid__credit">w/ Paek Ganghyeon</span>
+            <span class="graphics-grid__meta">2026, Book</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-11-1.png,/asset/graphics/image-11-2.png">
+            <span class="graphics-grid__num">11</span>
+            <span class="graphics-grid__title">God's Needle</span>
+            <span class="graphics-grid__credit">w/ Ryu Jiwon</span>
+            <span class="graphics-grid__meta">2026, Identity</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-12.png">
+            <span class="graphics-grid__num">12</span>
+            <span class="graphics-grid__title">Scribble Nib Pen</span>
+            <span class="graphics-grid__credit">mentored by Kai Bernau</span>
+            <span class="graphics-grid__meta">2025, Typeface, Tool</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-images="/asset/graphics/image-13-1.png,/asset/graphics/image-13-2.png">
+            <span class="graphics-grid__num">13</span>
+            <span class="graphics-grid__title">Anta Oedipus</span>
+            <span class="graphics-grid__credit">w/ Ryu Jiwon</span>
+            <span class="graphics-grid__meta">2023, Identity, Book</span>
+          </button>
+
+          <button type="button" class="graphics-grid__item" data-img="/asset/graphics/image-14.png">
+            <span class="graphics-grid__num">14</span>
+            <span class="graphics-grid__title">Bookshelf</span>
+            <span class="graphics-grid__credit">w/ whatreallymatters</span>
+            <span class="graphics-grid__meta">2023, Identity, Book</span>
+          </button>
+
+        </div>
+
+        <div class="graphics-preview" id="graphics-preview">
+          <img id="graphics-preview__img" src="" alt="">
+        </div>
+    </main>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>

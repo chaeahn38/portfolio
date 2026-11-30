@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Index Grid
+   ========================================================================== */
+
+.graphics-grid {
+  display: grid;
+  /* As many ~10rem columns as fit, wrapping to a new row — same dense
+     index-grid behavior as the reference layout, without hardcoding a
+     column count that only suits one viewport width. */
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1.5rem 1rem;
+  /* Stays above #graphics-preview, which is fixed over the whole page —
+     the grid (and its text) should never be covered by the floating
+     image behind it. */
+  position: relative;
+  z-index: 1;
+}
+
+.graphics-grid__item {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Actosk", monospace;
+  font-weight: 300;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--fg);
+}
+
+/* Hovering (or focusing, for keyboard/touch) a button dims its own text and
+   reveals its image in #graphics-preview — see the mouseover/mouseout
+   delegation in js/script.js. */
+.graphics-grid__item:hover,
+.graphics-grid__item:focus-visible {
+  background-color: #d0d0d070;
+}
+
+.graphics-grid__num {
+  margin-bottom: 0.3rem;
+}
+
+.graphics-grid__slide-num {
+  color: var(--tertiary-grey);
+}
+
+/* ==========================================================================
+   Centered Image Preview
+   ========================================================================== */
+
+.graphics-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The empty space around the image never intercepts clicks/hover — only
+     the image itself does (see below), to step through its own sequence. */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.graphics-preview.active {
+  opacity: 1;
+}
+
+.graphics-preview img {
+  max-width: 60vw;
+  max-height: 70vh;
+  object-fit: contain;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .graphics-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+
+  /* No hover on touch — tapping would just follow a non-existent link, so
+     the image preview isn't reachable here; only the text list shows. */
+  .graphics-preview {
+    display: none;
+  }
+}
