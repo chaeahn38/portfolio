@@ -3,6 +3,13 @@
   padding: 0;
   box-sizing: border-box;
   user-select: none;
+  /* Deters casual copying of text/images site-wide — not real protection
+     (see js/script.js's copy/contextmenu/dragstart handlers): the browser
+     still has to download every asset, including font files, to render
+     the page, so anyone using dev tools or view-source can still get them
+     regardless of this. */
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 :root {
@@ -145,6 +152,11 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+}
+
+.header__about .header__about-eula {
+  margin-top: 1rem;
+  color: var(--tertiary-grey);
 }
 
 /* ==========================================================================

@@ -1,3 +1,13 @@
+// Site-wide: deter casual copying of text/images (drag, copy, right-click
+// save). This is NOT real protection — it doesn't stop anyone using dev
+// tools or view-source, and every asset (including font files) still has
+// to reach the browser as a plain download for the page to render at all.
+// It only removes the easy, accidental paths (drag-out, Ctrl/Cmd-C,
+// right-click > Save As).
+document.addEventListener("dragstart", (e) => e.preventDefault());
+document.addEventListener("copy", (e) => e.preventDefault());
+document.addEventListener("contextmenu", (e) => e.preventDefault());
+
 // Site-wide: the interactive glyph-point editor used on the homepage hero
 // (index.html only).
 
