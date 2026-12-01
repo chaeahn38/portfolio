@@ -701,12 +701,14 @@ document.addEventListener("mouseout", (e) => {
 // Graphics index (graphics.html only): hovering/focusing a .graphics-grid__item
 // shows its image(s) full-size in #graphics-preview, centered over the page —
 // one image via data-img, several via data-images="a.jpg,b.jpg,c.jpg".
-// Clicking the item (or the preview image itself) cycles through that
-// item's own images only, looping back to its first — it never spills over
-// into the next item. Clicking a *different* item switches straight to that
-// item's first image. A click also "pins" the preview open, so it no longer
-// closes when the mouse leaves — hover alone no longer changes or hides it
-// once pinned; only another click (on a grid item or the image) does.
+// Clicking the item (or the preview image itself) steps to the next image
+// in sequence — 1-1, 1-2, 2-1, 2-2, ... — spilling into the next item once
+// the current one's images run out, and wrapping back to the first item
+// after the last. Clicking a *different* item jumps straight to its first
+// image instead of waiting for the sequence to reach it. A click also
+// "pins" the preview open, so it no longer closes when the mouse leaves —
+// hover alone no longer changes or hides it once pinned; only another
+// click (on a grid item or the image) does.
 // Delegated on document for the same reason as the typefaces preview above —
 // mouseover/mouseout bubble, so closest() matches a button from anywhere
 // inside it; focusin/focusout cover keyboard and touch (no real hover there).
@@ -788,7 +790,14 @@ document.addEventListener("focusout", (e) => {
 document.addEventListener("click", (e) => {
   const button = e.target.closest(".graphics-grid__item");
   const onPreviewImg = e.target.closest("#graphics-preview__img");
-  if (!button && !onPreviewImg) return;
+  if (!button && !onPreviewImg) {
+    // Click anywhere else closes a pinned preview.
+    if (graphicsPinned) {
+      graphicsPinned = false;
+      hideGraphicsPreview();
+    }
+    return;
+  }
   if (graphicsItems.length === 0) return;
 
   graphicsPinned = true;
@@ -799,9 +808,14 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // Same item again, or the preview image itself: step to the next image,
-  // looping back to this item's first — never spilling into another item.
+  // Same item again, or the preview image itself: step to the next image
+  // (1-1, 1-2, 2-1, ...) — past an item's last image, move on to the next
+  // item's first, wrapping back to the very first item after the last one.
   const images = graphicsImages(graphicsItems[graphicsItemIndex]);
-  graphicsImgIndex = (graphicsImgIndex + 1) % images.length;
+  graphicsImgIndex += 1;
+  if (graphicsImgIndex >= images.length) {
+    graphicsItemIndex = (graphicsItemIndex + 1) % graphicsItems.length;
+    graphicsImgIndex = 0;
+  }
   renderGraphicsPreview();
 });

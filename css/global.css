@@ -225,6 +225,157 @@ svg#canvas {
   stroke: var(--fg) !important;
 }
 
+/* ==========================================================================
+   Page-Load Motion — About panel fades in; the typefaces/websites/graphics
+   card grids reveal one card at a time (same speed/stagger on all three, so
+   they read as the same motion). nth-child sets each card's own delay;
+   plain CSS rather than JS since every card is already in the DOM on load.
+   ========================================================================== */
+
+@keyframes about-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.header__about:not([hidden]),
+.header__type-preview:not([hidden]) {
+  animation: about-fade-in 0.4s ease;
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.type-grid__card,
+.projects__item,
+.graphics-grid__item {
+  animation: card-reveal 0.4s ease both;
+}
+
+.type-grid__card:nth-child(1),
+.projects__item:nth-child(1),
+.graphics-grid__item:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.type-grid__card:nth-child(2),
+.projects__item:nth-child(2),
+.graphics-grid__item:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.type-grid__card:nth-child(3),
+.projects__item:nth-child(3),
+.graphics-grid__item:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.type-grid__card:nth-child(4),
+.projects__item:nth-child(4),
+.graphics-grid__item:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.type-grid__card:nth-child(5),
+.projects__item:nth-child(5),
+.graphics-grid__item:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.type-grid__card:nth-child(6),
+.projects__item:nth-child(6),
+.graphics-grid__item:nth-child(6) {
+  animation-delay: 0.25s;
+}
+
+.type-grid__card:nth-child(7),
+.projects__item:nth-child(7),
+.graphics-grid__item:nth-child(7) {
+  animation-delay: 0.3s;
+}
+
+.type-grid__card:nth-child(8),
+.projects__item:nth-child(8),
+.graphics-grid__item:nth-child(8) {
+  animation-delay: 0.35s;
+}
+
+.type-grid__card:nth-child(9),
+.projects__item:nth-child(9),
+.graphics-grid__item:nth-child(9) {
+  animation-delay: 0.4s;
+}
+
+.type-grid__card:nth-child(10),
+.projects__item:nth-child(10),
+.graphics-grid__item:nth-child(10) {
+  animation-delay: 0.45s;
+}
+
+.type-grid__card:nth-child(11),
+.projects__item:nth-child(11),
+.graphics-grid__item:nth-child(11) {
+  animation-delay: 0.5s;
+}
+
+.type-grid__card:nth-child(12),
+.projects__item:nth-child(12),
+.graphics-grid__item:nth-child(12) {
+  animation-delay: 0.55s;
+}
+
+.type-grid__card:nth-child(13),
+.projects__item:nth-child(13),
+.graphics-grid__item:nth-child(13) {
+  animation-delay: 0.6s;
+}
+
+.type-grid__card:nth-child(14),
+.projects__item:nth-child(14),
+.graphics-grid__item:nth-child(14) {
+  animation-delay: 0.65s;
+}
+
+.type-grid__card:nth-child(15),
+.projects__item:nth-child(15),
+.graphics-grid__item:nth-child(15) {
+  animation-delay: 0.7s;
+}
+
+.type-grid__card:nth-child(16),
+.projects__item:nth-child(16),
+.graphics-grid__item:nth-child(16) {
+  animation-delay: 0.75s;
+}
+
+.type-grid__card:nth-child(17),
+.projects__item:nth-child(17),
+.graphics-grid__item:nth-child(17) {
+  animation-delay: 0.8s;
+}
+
+.type-grid__card:nth-child(18),
+.projects__item:nth-child(18),
+.graphics-grid__item:nth-child(18) {
+  animation-delay: 0.85s;
+}
+
+.type-grid__card:nth-child(19),
+.projects__item:nth-child(19),
+.graphics-grid__item:nth-child(19) {
+  animation-delay: 0.9s;
+}
+
+.type-grid__card:nth-child(20),
+.projects__item:nth-child(20),
+.graphics-grid__item:nth-child(20) {
+  animation-delay: 0.95s;
+}
+
 
 @media (max-width: 768px) {
   body {
