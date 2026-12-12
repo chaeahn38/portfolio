@@ -17,12 +17,16 @@ document.querySelectorAll(".type-detail__style-preview[data-weight]").forEach((b
 
 // Information slide's long-form text: authored as however many <p> tags (or
 // just one flowing paragraph) — their text is merged into a single paragraph.
+// "a"/"an"/"the" are then glued to the word after them with a non-breaking
+// space, so the line wrap never leaves one of those articles stranded at
+// the end of a line.
 document.querySelectorAll(".type-detail__info-fulltext").forEach((container) => {
   const fullText = Array.from(container.querySelectorAll("p"))
     .map((p) => p.textContent.trim())
     .join(" ")
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    .replace(/\b(a|an|the)[ \t]+/gi, "$1 ");
   if (!fullText) return;
 
   container.innerHTML = "";
@@ -61,6 +65,10 @@ if (slideButtons.length && slidesContainer) {
     document.body.classList.toggle("image-slide-active", id === "image-slide");
   };
 
+  // Fine-grained thresholds, not just 0.5 — the Glyphs slide can be several
+  // viewports tall (many glyph groups), so its intersection ratio against
+  // its own full height may never cross 0.5 and a single coarse threshold
+  // would leave the callback never firing for it.
   const slideObserver = new IntersectionObserver(
     (entries) => {
       const mostVisible = entries
@@ -68,7 +76,7 @@ if (slideButtons.length && slidesContainer) {
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (mostVisible) setActiveSlide(mostVisible.target.id);
     },
-    { root: slidesContainer, threshold: 0.5 },
+    { root: slidesContainer, threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
   );
 
   slideButtons.forEach((btn) => {
@@ -147,7 +155,9 @@ document.querySelectorAll(".type-detail__dropdown").forEach((wrapper) => {
   const label = wrapper.querySelector(".type-detail__dropdown-label");
   const dropdown = wrapper.querySelector(".type-detail__dropdown-list");
   if (!dropdown) return; // static label with no picker (e.g. the Variable slide)
-  const container = wrapper.closest(".type-detail__style-preview, .type-detail__slide-variable");
+  const container = wrapper.closest(
+    ".type-detail__style-preview, .type-detail__slide-variable, .type-detail__slide-glyphs",
+  );
 
   const closeDropdown = () => {
     dropdown.classList.remove("open");
@@ -162,11 +172,21 @@ document.querySelectorAll(".type-detail__dropdown").forEach((wrapper) => {
   dropdown.querySelectorAll("button[data-style]").forEach((item) => {
     item.addEventListener("click", () => {
       const styleEl = document.getElementById(item.dataset.style);
-      const sampleText = getVisibleSampleText(container);
-      if (sampleText && styleEl) {
-        sampleText.style.fontWeight = styleEl.dataset.weight;
-        sampleText.style.fontStyle = styleEl.dataset.fontStyle;
-        sampleText.style.fontFamily = styleEl.dataset.family || "";
+      if (container && container.classList.contains("type-detail__slide-glyphs")) {
+        // Glyphs slide: no sample-text element to restyle, just a CSS
+        // custom property the glyph cells and the hover preview both read.
+        if (styleEl) {
+          container.style.setProperty("--glyphs-weight", styleEl.dataset.weight);
+          container.style.setProperty("--glyphs-style", styleEl.dataset.fontStyle);
+          container.style.setProperty("--glyphs-family", styleEl.dataset.family ? `'${styleEl.dataset.family}'` : "var(--type-family)");
+        }
+      } else {
+        const sampleText = getVisibleSampleText(container);
+        if (sampleText && styleEl) {
+          sampleText.style.fontWeight = styleEl.dataset.weight;
+          sampleText.style.fontStyle = styleEl.dataset.fontStyle;
+          sampleText.style.fontFamily = styleEl.dataset.family || "";
+        }
       }
       label.textContent = item.textContent;
       closeDropdown();
@@ -425,3 +445,24 @@ document.querySelectorAll(".type-detail__img-slider").forEach((slider) => {
   window.addEventListener("mouseup", onUp);
   window.addEventListener("touchend", onUp);
 });
+
+// Glyphs table: hovering a cell shows that glyph large and centered over the
+// page, filled straight from the hovered cell's own glyph (never duplicated
+// data), so it can't drift out of sync with the table itself.
+const glyphsPreview = document.querySelector(".type-detail__glyphs-preview");
+if (glyphsPreview) {
+  const previewChar = glyphsPreview.querySelector(".type-detail__glyphs-preview-char");
+
+  document.querySelectorAll(".type-detail__glyphs-cell").forEach((cell) => {
+    const charEl = cell.querySelector(".type-detail__glyphs-char");
+    if (!charEl) return;
+
+    cell.addEventListener("mouseenter", () => {
+      previewChar.textContent = charEl.textContent;
+      glyphsPreview.classList.add("active");
+    });
+    cell.addEventListener("mouseleave", () => {
+      glyphsPreview.classList.remove("active");
+    });
+  });
+}

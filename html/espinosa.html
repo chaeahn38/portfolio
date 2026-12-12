@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chae Ahn</title>
-    <script src="/js/access-gate.js"></script>
     <link rel="stylesheet" href="/css/global.css">
     <link rel="stylesheet" href="/css/font-face.css">
     <link rel="stylesheet" href="/css/typeface-detail.css">
@@ -21,8 +20,9 @@
     <!-- ============ SLIDE NAV (jumps between the 4 slides below) ============ -->
     <div class="type-detail__nav">
       <button data-target="styles-slide">Styles</button>
-      <button data-target="image-slide">Type in use</button>
-      <button data-target="information">Information</button>
+      <button data-target="inuse-info-slide">Type In Use</button>
+      <button data-target="instances-slide">Instances</button>
+      <button data-target="glyphs-slide">Glyphs</button>
     </div>
 
     <!-- ============ MAIN CONTENT: 4 full-screen slides ============ -->
@@ -37,153 +37,859 @@
           <p id="espinosa-regular-italic" data-weight="400" data-font-style="italic" style="font-size: calc(8rem * var(--sample-scale, 1));">Espinosa Italic</p>
         </div>
 
-        <!-- ============ STYLE PREVIEWS (2 blocks, one per Espinosa weight/style) ============ -->
-        <div class="type-detail__style-preview" id="espinosa-regular-preview" data-weight="400" data-font-style="normal">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Espinosa</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="espinosa-regular">Espinosa</button></li>
-                  <li><button data-style="espinosa-regular-italic">Espinosa Italic</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-              </div>
+        <!-- ============ TYPE IN USE + INFORMATION (70% / 30%) ============ -->
+        <div class="type-detail__slide-inuse-info" id="inuse-info-slide">
+          <div class="type-detail__slide-image" id="image-slide" style="--img-slide-height: 80vh; --img-slide-bg: #fff;">
+            <div class="type-detail__img-slider">
+              <img src="/typefaces/img/Espinosa/chae_semester-1.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-2.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-3.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-4.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-5.png" alt="">
+              <!-- <img src="/typefaces/img/Espinosa/chae_semester-6.png" alt=""> -->
+              <!-- <img src="/typefaces/img/Espinosa/chae_semester-7.png" alt=""> -->
+              <img src="/typefaces/img/Espinosa/chae_semester-8.png" alt="">
+              <!-- <img src="/typefaces/img/Espinosa/chae_semester-9.png" alt=""> -->
+              <!-- <img src="/typefaces/img/Espinosa/chae_semester-10.png" alt=""> -->
+              <img src="/typefaces/img/Espinosa/chae_semester-11.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-12.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-13.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_semester-14.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_revival01.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_revival02.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_revival03.png" alt="">
+              <img src="/typefaces/img/Espinosa/chae_revival04.png" alt="">
+
+            </div>
+            <div class="type-detail__img-slider-dots"></div>
+
+          </div>
+
+          <div class="type-detail__slide-info" id="information">
+            <div class="type-detail__info-fulltext">
+              <p>Espinosa is a text typeface for novels and long-form reading, drawn from Specimen No. 25 in the Lectura size, roughly 11 to 12 points. Because the model was cut for reading at this size, its proportions already favour a steady rhythm. The revival keeps the sharp, bracketed serifs and adjusts the contrast for contemporary printing.
+
+  The model comes from the Imprenta Real, the Royal Printing House in Madrid, which by 1799 held one of Europe's largest type collections, sourced in part from Parma and from Jean-Louis Borniche in Paris. Spanish punchcutters such as <i>Antonio Espinosa de los Monteros</i>, after whom the revival is named, gave it a distinctly Iberian character.
+  </p>
+            </div>
+            <div class="type-detail__info-subtext">
+              <p id="info-styles-count">1 Family, 2 Styles</p>
+              <p id="info-glyph-count">173 Glyphs</p>
+              <p id="info-lang-toggle">60 languages</p>
+              <p id="info-lang-list">Afrikaans, Albanian, Asu, Basque, Bemba, Bena, Breton, Catalan, Chiga, Cornish, Dutch, English, Estonian, Filipino, Friulian, Galician, Gusii, Indonesian, Irish, Italian, Kabuverdianu, Kalenjin, Kinyarwanda, Luo, Luxembourgish, Luyia, Machame, Makhuwa-Meetto, Makonde, Malagasy, Manx, Mauritian Creole, North Ndebele, Nyankole, Oromo, Portuguese, Quechua, Romansh, Rombo, Rundi, Rwa, Samburu, Sango, Sangu, Scottish Gaelic, Sena, Shambala, Shona, Slovenian, Soga, Somali, Spanish, Swahili, Swiss German, Taita, Teso, Uzbek (Latin), Volapük, Vunjo, Zulu</p>
+              <p id="info-designer">Designed by Chae Ahn</p>
+              <p id="info-mentor">Mentored by Alice Savoie at ECAL</p>
             </div>
           </div>
-                    <div class="type-detail__random-text">
-                    <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">In a certain province whose name I shall not trouble to set down, there dwelt a gentleman of modest fortune, possessed of an old horse, a rusted sword, and a library of romances that had, by slow degrees, entirely undone his reason. He rose before dawn each day, not to till his fields, which lay neglected, but to read of giants and enchanters until his eyes ached and his supper grew cold upon the table.</p>
-                    <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">El Caballero de la Triste Figura</p>
-                    <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">It is related, by those who claim to have known him, that he would speak for hours of tournaments long since forgotten, and of ladies whose beauty, he swore, outshone the sun itself; and though his neighbors laughed behind their hands, he took no notice, so wholly was he given over to the service of his imagined lady, in whose name he vowed to right every wrong the world might offer him, however small, however imagined, however far beyond the reach of an old man on an older horse.</p>
-                    <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Al caer la tarde llegaron a una venta humilde, que nuestro caballero tuvo por castillo de altas torres y puente levadizo, y al ventero, hombre gordo y de pocas palabras, por noble alcaide de aquella fortaleza. Pidió con gran cortesía que le armasen caballero antes del alba, y el ventero, que no sabía si reír o llamar a la justicia, consintió en ello por no perder la paga de la cena ni la paciencia de sus demás huéspedes.</p>
-                    <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Sancho Panza, labrador de buen corazón y escaso entendimiento, dejó mujer e hijos por seguir a su señor, pues este le había prometido el gobierno de una ínsula en cuanto la ganase en alguna aventura. Iba sobre su asno como un patriarca, con sus alforjas y su bota de vino, preguntándose a cada legua cuándo llegaría la dichosa ínsula, y si sería grande o pequeña, y si en ella se comería bien o mal.</p>
-                    <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">¿Quién podrá contar, sin que se le humedezcan los ojos, la batalla que tuvo nuestro hidalgo contra aquellos gigantes de brazos largos que el vulgo llama molinos? Arremetió contra el primero encomendándose a su señora Dulcinea, y el aspa, movida por el viento, lo levantó por los aires junto con Rocinante y los arrojó a ambos sobre la hierba. Aun así, magullado y sin lanza, juró que algún encantador envidioso había mudado los gigantes en molinos para robarle la gloria.</p>
-                    <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">¡Adelante, Sin Miedo!</p>
-          </div>
-          </div>
-         
-
-         <div class="type-detail__style-preview" id="espinosa-regular-italic-preview" data-weight="400" data-font-style="italic">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Espinosa Italic</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="espinosa-regular">Espinosa</button></li>
-                  <li><button data-style="espinosa-regular-italic">Espinosa Italic</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-                    <div class="type-detail__random-text">
-                      <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Now it happened that our knight, having ridden three days without bread or rest, came upon an inn which he took, in the fever of his fancy, for a castle of surpassing splendor, and the innkeeper for its lord; and so earnestly did he entreat to be knighted there and then that the good man, more from a wish to be rid of him than any ceremony, obliged him before the sun had fully risen.</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Historia del Ingenioso Hidalgo, Segunda Parte</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">And thus armed, thus christened, thus made a knight of no order but his own devising, he set forth once more into the world, meeting on the road a company of merchants whom he took for a train of princes, and challenged, in the grandest terms he could summon, to confess that his lady surpassed all others in beauty, though not one among them had ever laid eyes upon her, nor, in truth, had he himself seen more of her than a girl he once glimpsed winnowing wheat.</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Vio a lo lejos una gran polvareda que se acercaba por el camino, y afirmó con toda certeza que eran dos ejércitos poderosos a punto de trabar batalla. Sancho, entornando los ojos, juró que no veía sino ovejas y carneros, pero su señor ya había espoleado a Rocinante y arremetía contra el rebaño, alanceando corderos con tanto denuedo como si fuesen caballeros de Persia.</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Poco después hallaron a un barbero que, por guardarse de la lluvia, llevaba sobre la cabeza una bacía de latón reluciente. Nuestro hidalgo no dudó ni un instante de que aquello era el yelmo encantado de un rey moro, y tanto lo acometió que el pobre hombre huyó campo a través, dejando atrás su asno, su bacía y buena parte de su dignidad.</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Aquella noche, en lo más espeso del bosque, oyeron unos golpes acompasados y un estruendo de agua que helaron la sangre de Sancho. «¡Ay, señor mío! ¿No sería mejor esperar al día?», gemía el escudero, que a escondidas había atado las patas de Rocinante para que su amo no partiese. Así pasaron las horas, entre rezos y bravatas, hasta que el alba descubrió que el espanto no era sino unos batanes.</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">¡Por Mi Fe, Dulcinea!</p>
-          </div>
-          </div>
-
-
-        <!-- ============ SLIDE 3: TYPE IN USE ============ -->
-        <div class="type-detail__slide-image" id="image-slide" style="--img-slide-height: 80vh; --img-slide-bg: #fff;">
-          <div class="type-detail__img-slider">
-            <img src="/typefaces/img/Espinosa/chae_semester-1.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-2.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-3.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-4.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-5.png" alt="">
-            <!-- <img src="/typefaces/img/Espinosa/chae_semester-6.png" alt=""> -->
-            <!-- <img src="/typefaces/img/Espinosa/chae_semester-7.png" alt=""> -->
-            <img src="/typefaces/img/Espinosa/chae_semester-8.png" alt="">
-            <!-- <img src="/typefaces/img/Espinosa/chae_semester-9.png" alt=""> -->
-            <!-- <img src="/typefaces/img/Espinosa/chae_semester-10.png" alt=""> -->
-            <img src="/typefaces/img/Espinosa/chae_semester-11.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-12.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-13.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_semester-14.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_revival01.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_revival02.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_revival03.png" alt="">
-            <img src="/typefaces/img/Espinosa/chae_revival04.png" alt="">
-
-          </div>
-          <div class="type-detail__img-slider-dots"></div>
-
         </div>
 
-        <!-- ============ SLIDE 4: INFORMATION ============ -->
-        <div class="type-detail__slide-info" id="information">
-          <div class="type-detail__info-fulltext">
-            <p>Espinosa is a text typeface for novels and long-form reading, drawn from Specimen No. 25 in the Lectura size, roughly 11 to 12 points. Because the model was cut for reading at this size, its proportions already favour a steady rhythm. The revival keeps the sharp, bracketed serifs and adjusts the contrast for contemporary printing.
+        <!-- ============ INSTANCES (style-preview blocks) ============ -->
+        <div class="type-detail__slide-instances" id="instances-slide">
+          <div class="type-detail__style-preview" id="espinosa-regular-preview" data-weight="400" data-font-style="normal">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Espinosa</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="espinosa-regular">Espinosa</button></li>
+                    <li><button data-style="espinosa-regular-italic">Espinosa Italic</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+                      <div class="type-detail__random-text">
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">In a certain province whose name I shall not trouble to set down, there dwelt a gentleman of modest fortune, possessed of an old horse, a rusted sword, and a library of romances that had, by slow degrees, entirely undone his reason. He rose before dawn each day, not to till his fields, which lay neglected, but to read of giants and enchanters until his eyes ached and his supper grew cold upon the table.</p>
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">El Caballero de la Triste Figura</p>
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">It is related, by those who claim to have known him, that he would speak for hours of tournaments long since forgotten, and of ladies whose beauty, he swore, outshone the sun itself; and though his neighbors laughed behind their hands, he took no notice, so wholly was he given over to the service of his imagined lady, in whose name he vowed to right every wrong the world might offer him, however small, however imagined, however far beyond the reach of an old man on an older horse.</p>
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Al caer la tarde llegaron a una venta humilde, que nuestro caballero tuvo por castillo de altas torres y puente levadizo, y al ventero, hombre gordo y de pocas palabras, por noble alcaide de aquella fortaleza. Pidió con gran cortesía que le armasen caballero antes del alba, y el ventero, que no sabía si reír o llamar a la justicia, consintió en ello por no perder la paga de la cena ni la paciencia de sus demás huéspedes.</p>
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Sancho Panza, labrador de buen corazón y escaso entendimiento, dejó mujer e hijos por seguir a su señor, pues este le había prometido el gobierno de una ínsula en cuanto la ganase en alguna aventura. Iba sobre su asno como un patriarca, con sus alforjas y su bota de vino, preguntándose a cada legua cuándo llegaría la dichosa ínsula, y si sería grande o pequeña, y si en ella se comería bien o mal.</p>
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">¿Quién podrá contar, sin que se le humedezcan los ojos, la batalla que tuvo nuestro hidalgo contra aquellos gigantes de brazos largos que el vulgo llama molinos? Arremetió contra el primero encomendándose a su señora Dulcinea, y el aspa, movida por el viento, lo levantó por los aires junto con Rocinante y los arrojó a ambos sobre la hierba. Aun así, magullado y sin lanza, juró que algún encantador envidioso había mudado los gigantes en molinos para robarle la gloria.</p>
+                      <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">¡Adelante, Sin Miedo!</p>
+            </div>
+            </div>
+         
 
-The model comes from the Imprenta Real, the Royal Printing House in Madrid, which by 1799 held one of Europe's largest type collections, sourced in part from Parma and from Jean-Louis Borniche in Paris. Spanish punchcutters such as <i>Antonio Espinosa de los Monteros</i>, after whom the revival is named, gave it a distinctly Iberian character.
-</p>
+           <div class="type-detail__style-preview" id="espinosa-regular-italic-preview" data-weight="400" data-font-style="italic">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Espinosa Italic</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="espinosa-regular">Espinosa</button></li>
+                    <li><button data-style="espinosa-regular-italic">Espinosa Italic</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+                      <div class="type-detail__random-text">
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Now it happened that our knight, having ridden three days without bread or rest, came upon an inn which he took, in the fever of his fancy, for a castle of surpassing splendor, and the innkeeper for its lord; and so earnestly did he entreat to be knighted there and then that the good man, more from a wish to be rid of him than any ceremony, obliged him before the sun had fully risen.</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Historia del Ingenioso Hidalgo, Segunda Parte</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">And thus armed, thus christened, thus made a knight of no order but his own devising, he set forth once more into the world, meeting on the road a company of merchants whom he took for a train of princes, and challenged, in the grandest terms he could summon, to confess that his lady surpassed all others in beauty, though not one among them had ever laid eyes upon her, nor, in truth, had he himself seen more of her than a girl he once glimpsed winnowing wheat.</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Vio a lo lejos una gran polvareda que se acercaba por el camino, y afirmó con toda certeza que eran dos ejércitos poderosos a punto de trabar batalla. Sancho, entornando los ojos, juró que no veía sino ovejas y carneros, pero su señor ya había espoleado a Rocinante y arremetía contra el rebaño, alanceando corderos con tanto denuedo como si fuesen caballeros de Persia.</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Poco después hallaron a un barbero que, por guardarse de la lluvia, llevaba sobre la cabeza una bacía de latón reluciente. Nuestro hidalgo no dudó ni un instante de que aquello era el yelmo encantado de un rey moro, y tanto lo acometió que el pobre hombre huyó campo a través, dejando atrás su asno, su bacía y buena parte de su dignidad.</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Aquella noche, en lo más espeso del bosque, oyeron unos golpes acompasados y un estruendo de agua que helaron la sangre de Sancho. «¡Ay, señor mío! ¿No sería mejor esperar al día?», gemía el escudero, que a escondidas había atado las patas de Rocinante para que su amo no partiese. Así pasaron las horas, entre rezos y bravatas, hasta que el alba descubrió que el espanto no era sino unos batanes.</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">¡Por Mi Fe, Dulcinea!</p>
+            </div>
+            </div>
+        </div>
+
+        <!-- ============ GLYPHS (built from Espinosa-Regular.woff2's actual cmap) ============ -->
+        <div class="type-detail__slide-glyphs" id="glyphs-slide">
+          <div class="type-detail__glyphs-weight">
+            <div class="type-detail__dropdown">
+              <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                <span class="type-detail__dropdown-label">Espinosa</span>
+                <span class="type-detail__dropdown-arrow"></span>
+              </button>
+              <ul class="type-detail__dropdown-list" role="listbox">
+                <li><button data-style="espinosa-regular">Espinosa</button></li>
+                <li><button data-style="espinosa-regular-italic">Espinosa Italic</button></li>
+              </ul>
+            </div>
           </div>
-          <div class="type-detail__info-subtext">
-            <p id="info-styles-count">1 Family, 2 Styles</p>
-            <p id="info-glyph-count">173 Glyphs</p>
-            <p id="info-lang-toggle">60 languages</p>
-            <p id="info-lang-list">Afrikaans, Albanian, Asu, Basque, Bemba, Bena, Breton, Catalan, Chiga, Cornish, Dutch, English, Estonian, Filipino, Friulian, Galician, Gusii, Indonesian, Irish, Italian, Kabuverdianu, Kalenjin, Kinyarwanda, Luo, Luxembourgish, Luyia, Machame, Makhuwa-Meetto, Makonde, Malagasy, Manx, Mauritian Creole, North Ndebele, Nyankole, Oromo, Portuguese, Quechua, Romansh, Rombo, Rundi, Rwa, Samburu, Sango, Sangu, Scottish Gaelic, Sena, Shambala, Shona, Slovenian, Soga, Somali, Spanish, Swahili, Swiss German, Taita, Teso, Uzbek (Latin), Volapük, Vunjo, Zulu</p>
-            <p id="info-designer">Designed by Chae Ahn</p>
-            <p id="info-mentor">Mentored by Alice Savoie at ECAL</p>
+
+          <div class="type-detail__glyphs-preview" id="glyphs-preview">
+            <span class="type-detail__glyphs-preview-char"></span>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Uppercase</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">A</span>
+                <span class="type-detail__glyphs-code">U+0041</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">B</span>
+                <span class="type-detail__glyphs-code">U+0042</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">C</span>
+                <span class="type-detail__glyphs-code">U+0043</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">D</span>
+                <span class="type-detail__glyphs-code">U+0044</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">E</span>
+                <span class="type-detail__glyphs-code">U+0045</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">F</span>
+                <span class="type-detail__glyphs-code">U+0046</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">G</span>
+                <span class="type-detail__glyphs-code">U+0047</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">H</span>
+                <span class="type-detail__glyphs-code">U+0048</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">I</span>
+                <span class="type-detail__glyphs-code">U+0049</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">J</span>
+                <span class="type-detail__glyphs-code">U+004A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">K</span>
+                <span class="type-detail__glyphs-code">U+004B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">L</span>
+                <span class="type-detail__glyphs-code">U+004C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">M</span>
+                <span class="type-detail__glyphs-code">U+004D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">N</span>
+                <span class="type-detail__glyphs-code">U+004E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">O</span>
+                <span class="type-detail__glyphs-code">U+004F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">P</span>
+                <span class="type-detail__glyphs-code">U+0050</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Q</span>
+                <span class="type-detail__glyphs-code">U+0051</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">R</span>
+                <span class="type-detail__glyphs-code">U+0052</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">S</span>
+                <span class="type-detail__glyphs-code">U+0053</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">T</span>
+                <span class="type-detail__glyphs-code">U+0054</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">U</span>
+                <span class="type-detail__glyphs-code">U+0055</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">V</span>
+                <span class="type-detail__glyphs-code">U+0056</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">W</span>
+                <span class="type-detail__glyphs-code">U+0057</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">X</span>
+                <span class="type-detail__glyphs-code">U+0058</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Y</span>
+                <span class="type-detail__glyphs-code">U+0059</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Z</span>
+                <span class="type-detail__glyphs-code">U+005A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Lowercase</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">a</span>
+                <span class="type-detail__glyphs-code">U+0061</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">b</span>
+                <span class="type-detail__glyphs-code">U+0062</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">c</span>
+                <span class="type-detail__glyphs-code">U+0063</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">d</span>
+                <span class="type-detail__glyphs-code">U+0064</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">e</span>
+                <span class="type-detail__glyphs-code">U+0065</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">f</span>
+                <span class="type-detail__glyphs-code">U+0066</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">g</span>
+                <span class="type-detail__glyphs-code">U+0067</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">h</span>
+                <span class="type-detail__glyphs-code">U+0068</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">i</span>
+                <span class="type-detail__glyphs-code">U+0069</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">j</span>
+                <span class="type-detail__glyphs-code">U+006A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">k</span>
+                <span class="type-detail__glyphs-code">U+006B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">l</span>
+                <span class="type-detail__glyphs-code">U+006C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">m</span>
+                <span class="type-detail__glyphs-code">U+006D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">n</span>
+                <span class="type-detail__glyphs-code">U+006E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">o</span>
+                <span class="type-detail__glyphs-code">U+006F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">p</span>
+                <span class="type-detail__glyphs-code">U+0070</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">q</span>
+                <span class="type-detail__glyphs-code">U+0071</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">r</span>
+                <span class="type-detail__glyphs-code">U+0072</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">s</span>
+                <span class="type-detail__glyphs-code">U+0073</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">t</span>
+                <span class="type-detail__glyphs-code">U+0074</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">u</span>
+                <span class="type-detail__glyphs-code">U+0075</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">v</span>
+                <span class="type-detail__glyphs-code">U+0076</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">w</span>
+                <span class="type-detail__glyphs-code">U+0077</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">x</span>
+                <span class="type-detail__glyphs-code">U+0078</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">y</span>
+                <span class="type-detail__glyphs-code">U+0079</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">z</span>
+                <span class="type-detail__glyphs-code">U+007A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Numbers</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">0</span>
+                <span class="type-detail__glyphs-code">U+0030</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">1</span>
+                <span class="type-detail__glyphs-code">U+0031</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">2</span>
+                <span class="type-detail__glyphs-code">U+0032</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">3</span>
+                <span class="type-detail__glyphs-code">U+0033</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">4</span>
+                <span class="type-detail__glyphs-code">U+0034</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">5</span>
+                <span class="type-detail__glyphs-code">U+0035</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">6</span>
+                <span class="type-detail__glyphs-code">U+0036</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">7</span>
+                <span class="type-detail__glyphs-code">U+0037</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">8</span>
+                <span class="type-detail__glyphs-code">U+0038</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">9</span>
+                <span class="type-detail__glyphs-code">U+0039</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Uppercase Accents</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">À</span>
+                <span class="type-detail__glyphs-code">U+00C0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Á</span>
+                <span class="type-detail__glyphs-code">U+00C1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Â</span>
+                <span class="type-detail__glyphs-code">U+00C2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ã</span>
+                <span class="type-detail__glyphs-code">U+00C3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ä</span>
+                <span class="type-detail__glyphs-code">U+00C4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ç</span>
+                <span class="type-detail__glyphs-code">U+00C7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">È</span>
+                <span class="type-detail__glyphs-code">U+00C8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">É</span>
+                <span class="type-detail__glyphs-code">U+00C9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ê</span>
+                <span class="type-detail__glyphs-code">U+00CA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ë</span>
+                <span class="type-detail__glyphs-code">U+00CB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ì</span>
+                <span class="type-detail__glyphs-code">U+00CC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Í</span>
+                <span class="type-detail__glyphs-code">U+00CD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Î</span>
+                <span class="type-detail__glyphs-code">U+00CE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ï</span>
+                <span class="type-detail__glyphs-code">U+00CF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ñ</span>
+                <span class="type-detail__glyphs-code">U+00D1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ò</span>
+                <span class="type-detail__glyphs-code">U+00D2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ó</span>
+                <span class="type-detail__glyphs-code">U+00D3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ô</span>
+                <span class="type-detail__glyphs-code">U+00D4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Õ</span>
+                <span class="type-detail__glyphs-code">U+00D5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ö</span>
+                <span class="type-detail__glyphs-code">U+00D6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ù</span>
+                <span class="type-detail__glyphs-code">U+00D9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ú</span>
+                <span class="type-detail__glyphs-code">U+00DA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Û</span>
+                <span class="type-detail__glyphs-code">U+00DB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ü</span>
+                <span class="type-detail__glyphs-code">U+00DC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Č</span>
+                <span class="type-detail__glyphs-code">U+010C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĳ</span>
+                <span class="type-detail__glyphs-code">U+0132</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ş</span>
+                <span class="type-detail__glyphs-code">U+015E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Š</span>
+                <span class="type-detail__glyphs-code">U+0160</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ž</span>
+                <span class="type-detail__glyphs-code">U+017D</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Lowercase Accents</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">à</span>
+                <span class="type-detail__glyphs-code">U+00E0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">á</span>
+                <span class="type-detail__glyphs-code">U+00E1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">â</span>
+                <span class="type-detail__glyphs-code">U+00E2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ã</span>
+                <span class="type-detail__glyphs-code">U+00E3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ä</span>
+                <span class="type-detail__glyphs-code">U+00E4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ç</span>
+                <span class="type-detail__glyphs-code">U+00E7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">è</span>
+                <span class="type-detail__glyphs-code">U+00E8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">é</span>
+                <span class="type-detail__glyphs-code">U+00E9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ê</span>
+                <span class="type-detail__glyphs-code">U+00EA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ë</span>
+                <span class="type-detail__glyphs-code">U+00EB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ì</span>
+                <span class="type-detail__glyphs-code">U+00EC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">í</span>
+                <span class="type-detail__glyphs-code">U+00ED</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">î</span>
+                <span class="type-detail__glyphs-code">U+00EE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ï</span>
+                <span class="type-detail__glyphs-code">U+00EF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ñ</span>
+                <span class="type-detail__glyphs-code">U+00F1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ò</span>
+                <span class="type-detail__glyphs-code">U+00F2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ó</span>
+                <span class="type-detail__glyphs-code">U+00F3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ô</span>
+                <span class="type-detail__glyphs-code">U+00F4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">õ</span>
+                <span class="type-detail__glyphs-code">U+00F5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ö</span>
+                <span class="type-detail__glyphs-code">U+00F6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ù</span>
+                <span class="type-detail__glyphs-code">U+00F9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ú</span>
+                <span class="type-detail__glyphs-code">U+00FA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">û</span>
+                <span class="type-detail__glyphs-code">U+00FB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ü</span>
+                <span class="type-detail__glyphs-code">U+00FC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">č</span>
+                <span class="type-detail__glyphs-code">U+010D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ı</span>
+                <span class="type-detail__glyphs-code">U+0131</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĳ</span>
+                <span class="type-detail__glyphs-code">U+0133</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ş</span>
+                <span class="type-detail__glyphs-code">U+015F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">š</span>
+                <span class="type-detail__glyphs-code">U+0161</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ž</span>
+                <span class="type-detail__glyphs-code">U+017E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ȷ</span>
+                <span class="type-detail__glyphs-code">U+0237</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ﬀ</span>
+                <span class="type-detail__glyphs-code">U+FB00</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ﬁ</span>
+                <span class="type-detail__glyphs-code">U+FB01</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ﬂ</span>
+                <span class="type-detail__glyphs-code">U+FB02</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ﬃ</span>
+                <span class="type-detail__glyphs-code">U+FB03</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ﬄ</span>
+                <span class="type-detail__glyphs-code">U+FB04</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ﬆ</span>
+                <span class="type-detail__glyphs-code">U+FB06</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Punctuation & Symbols</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">!</span>
+                <span class="type-detail__glyphs-code">U+0021</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">(</span>
+                <span class="type-detail__glyphs-code">U+0028</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">)</span>
+                <span class="type-detail__glyphs-code">U+0029</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">,</span>
+                <span class="type-detail__glyphs-code">U+002C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">-</span>
+                <span class="type-detail__glyphs-code">U+002D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">.</span>
+                <span class="type-detail__glyphs-code">U+002E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">/</span>
+                <span class="type-detail__glyphs-code">U+002F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">:</span>
+                <span class="type-detail__glyphs-code">U+003A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">;</span>
+                <span class="type-detail__glyphs-code">U+003B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">?</span>
+                <span class="type-detail__glyphs-code">U+003F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">[</span>
+                <span class="type-detail__glyphs-code">U+005B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">\</span>
+                <span class="type-detail__glyphs-code">U+005C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">]</span>
+                <span class="type-detail__glyphs-code">U+005D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">_</span>
+                <span class="type-detail__glyphs-code">U+005F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¡</span>
+                <span class="type-detail__glyphs-code">U+00A1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">«</span>
+                <span class="type-detail__glyphs-code">U+00AB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">·</span>
+                <span class="type-detail__glyphs-code">U+00B7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">»</span>
+                <span class="type-detail__glyphs-code">U+00BB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¿</span>
+                <span class="type-detail__glyphs-code">U+00BF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">–</span>
+                <span class="type-detail__glyphs-code">U+2013</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">—</span>
+                <span class="type-detail__glyphs-code">U+2014</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">‘</span>
+                <span class="type-detail__glyphs-code">U+2018</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">’</span>
+                <span class="type-detail__glyphs-code">U+2019</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">“</span>
+                <span class="type-detail__glyphs-code">U+201C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">”</span>
+                <span class="type-detail__glyphs-code">U+201D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">„</span>
+                <span class="type-detail__glyphs-code">U+201E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E062</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E087</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E092</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E098</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E09A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E09B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E09D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char"></span>
+                <span class="type-detail__glyphs-code">U+E0DB</span>
+              </div>
+            </div>
           </div>
         </div>
 

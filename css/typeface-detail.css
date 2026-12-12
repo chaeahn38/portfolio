@@ -68,6 +68,56 @@ body {
   justify-content: center;
 }
 
+/* Instances — wraps the per-style preview blocks (.type-detail__style-preview
+   already handles its own sizing/centering) only so the slide-nav has a
+   single target to scroll to and observe as its own section. */
+.type-detail__slide-instances {
+  margin-top: 15vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Type in Use + Information — combined slide (70% / 30% row). Wraps the
+   existing .type-detail__slide-image and .type-detail__slide-info blocks
+   instead of restyling them directly, so pages that still show those two as
+   separate full-screen slides (any typeface page without this wrapper) are
+   unaffected.
+   ========================================================================== */
+.type-detail__slide-inuse-info {
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.type-detail__slide-inuse-info .type-detail__slide-image {
+  width: 70%;
+  height: 100%;
+  margin-top: 0;
+  flex: none;
+}
+
+.type-detail__slide-inuse-info .type-detail__slide-info {
+  width: 30%;
+  height: 100%;
+  flex: none;
+  align-items: flex-start;
+  /* Top-aligned, not centered — the image beside it is cropped flush to
+     this same 100%-height column, so its visible top edge is this
+     column's own top; flex-start lines Information up with that line
+     instead of floating at the column's vertical center. */
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+.type-detail__slide-inuse-info .type-detail__info-fulltext,
+.type-detail__slide-inuse-info .type-detail__info-subtext {
+  width: 100%;
+}
+
 /* ==========================================================================
    Type in Use — Image Slider & Dot Indicators
    ========================================================================== */
@@ -400,26 +450,26 @@ body {
 .type-detail__info-fulltext,
 .type-detail__info-subtext {
   /* rem/vw (not ch) so the two blocks resolve to the exact same pixel
-     width and stay left-aligned as a group, even though they're different
-     font-sizes below — ch is relative to each element's own font-size,
-     which would make the two widths diverge. The clamp()'s vw middle term
-     scales the column with the viewport (narrower on tablets), capped at
-     55rem so info-fulltext (1.3rem) never runs past ~14 words/line on
-     wide desktops; the outer calc() is just a side-margin floor for
-     viewports narrower than the clamp min. */
+     width and stay left-aligned as a group — ch is relative to each
+     element's own font-size, which would make the two widths diverge if
+     they ever end up at different sizes again. The clamp()'s vw middle
+     term scales the column with the viewport (narrower on tablets),
+     capped at 55rem so info-fulltext (0.8rem) never runs past ~14
+     words/line on wide desktops; the outer calc() is just a side-margin
+     floor for viewports narrower than the clamp min. */
   width: min(calc(100% - 4rem), clamp(24rem, 45vw, 55rem));
 }
 
 .type-detail__info-fulltext {
   color: var(--primary-grey);
-  font-size: 1.17rem;
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 
 .type-detail__info-subtext {
   margin-top: 2rem;
   color: var(--secondary-grey);
-  font-size: 0.99rem;
+  font-size: 0.8rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -441,6 +491,113 @@ body {
 
 #info-lang-list.open {
   display: block;
+}
+
+/* ==========================================================================
+   Glyphs Table — one group per Unicode category (Uppercase, Lowercase, ...),
+   each a grid of bordered cells (glyph + its decimal code point), built from
+   the actual font's cmap rather than hand-typed, so it only ever lists
+   glyphs the font really contains. See js/build scripts per typeface.
+   ========================================================================== */
+.type-detail__slide-glyphs {
+  position: relative;
+  width: 80%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 10rem 4rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.type-detail__glyphs-heading {
+  margin: 0 0 1rem;
+  font-family: "Actosk", monospace;
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--tertiary-grey);
+}
+
+.type-detail__glyphs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
+}
+
+.type-detail__glyphs-cell {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  margin: -1px 0 0 -1px;
+  padding: 0.5rem;
+  border: 1px solid var(--tertiary-grey);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: default;
+}
+
+.type-detail__glyphs-cell:hover {
+  background: #d0d0d070;
+}
+
+.type-detail__glyphs-char {
+  font-family: var(--glyphs-family, var(--type-family));
+  font-weight: var(--glyphs-weight, 400);
+  font-style: var(--glyphs-style, normal);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.type-detail__glyphs-code {
+  font-family: "Actosk", monospace;
+  font-size: 0.6rem;
+  color: var(--tertiary-grey);
+}
+
+/* Hovering a cell shows its glyph large and centered over the page — the
+   preview is filled from the hovered cell's own text (see type-slides.js),
+   not duplicated data, so it can never drift out of sync with the table. */
+.type-detail__glyphs-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  /* No backdrop at all — the grid underneath stays at full opacity, the
+     big glyph just floats on top of it rather than dimming it. */
+  background: none;
+  pointer-events: none;
+}
+
+.type-detail__glyphs-preview.active {
+  display: flex;
+}
+
+.type-detail__glyphs-preview-char {
+  font-family: var(--glyphs-family, var(--type-family));
+  font-weight: var(--glyphs-weight, 400);
+  font-style: var(--glyphs-style, normal);
+  font-size: min(60vw, 60vh);
+  line-height: 1;
+}
+
+/* Weight/style picker for the Glyphs table — only on typefaces with more
+   than one instance (see data-style options per page); reuses the same
+   dropdown markup/JS as the Instances slide, but sets --glyphs-weight/
+   --glyphs-style/--glyphs-family on .type-detail__slide-glyphs instead of
+   restyling a sample-text element. Positioned to match the slide's own
+   padding (top/right: same 10rem/4rem as .type-detail__slide-glyphs'
+   padding-top/padding-right) so it lines up with the first group heading
+   and the table's right edge, and scrolls with the table rather than
+   floating — it's only ever needed at the top of the slide. */
+.type-detail__glyphs-weight {
+  position: absolute;
+  top: 10rem;
+  right: 4rem;
+  z-index: 10;
 }
 
 /* ==========================================================================
@@ -606,5 +763,34 @@ button:hover {
   #info-lang-list,
   #info-lang-list.open {
     display: none;
+  }
+
+  /* Combined Type in Use + Information slide: 70/30 row doesn't fit a
+     narrow screen, so stack Type in Use above Information instead, each
+     full width, and let the slide grow past 100vh like its standalone
+     counterparts above instead of clipping. */
+  .type-detail__slide-inuse-info {
+    height: auto;
+    flex-direction: column;
+  }
+  .type-detail__slide-inuse-info .type-detail__slide-image,
+  .type-detail__slide-inuse-info .type-detail__slide-info {
+    width: 100%;
+    height: auto;
+  }
+  .type-detail__slide-inuse-info .type-detail__slide-image {
+    min-height: 100vh;
+  }
+  .type-detail__slide-inuse-info .type-detail__slide-info {
+    min-height: 0;
+    padding: 3rem 1rem;
+  }
+
+  .type-detail__slide-glyphs {
+    width: 100%;
+    padding: 8rem 1rem 3rem;
+  }
+  .type-detail__glyphs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
   }
 }

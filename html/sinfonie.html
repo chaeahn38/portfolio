@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chae Ahn</title>
-    <script src="/js/access-gate.js"></script>
     <link rel="stylesheet" href="/css/global.css">
     <link rel="stylesheet" href="/css/font-face.css">
     <link rel="stylesheet" href="/css/typeface-detail.css">
@@ -21,9 +20,10 @@
     <!-- ============ SLIDE NAV (jumps between the 4 slides below) ============ -->
     <div class="type-detail__nav">
       <button data-target="styles-slide">Styles</button>
+      <button data-target="inuse-info-slide">Type In Use</button>
+      <button data-target="instances-slide">Instances</button>
       <button data-target="variable-slide">Variable</button>
-      <button data-target="image-slide">Type in use</button>
-      <button data-target="information">Information</button>
+      <button data-target="glyphs-slide">Glyphs</button>
     </div>
 
     <!-- ============ MAIN CONTENT: 4 full-screen slides ============ -->
@@ -44,283 +44,333 @@
           <p id="sinfonie-caption" data-weight="400" data-font-style="normal" data-family="Sinfonie Caption" style="font-family: 'Sinfonie Caption'; font-size: calc(6rem * var(--sample-scale, 1));">Sinfonie Caption Text</p>
         </div>
 
-        <!-- ============ STYLE PREVIEWS (5 blocks, one per Sinfonie optical size) ============ -->
-        <div class="type-detail__style-preview" id="sinfonie-title-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Title';">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Sinfonie Title Display</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
-                  <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
-                  <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
-                  <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
-                  <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-              </div>
+        <!-- ============ TYPE IN USE + INFORMATION (70% / 30%) ============ -->
+        <div class="type-detail__slide-inuse-info" id="inuse-info-slide">
+               TODO: no Sinfonie specimen images yet — add them to
+               typefaces/img/Sinfonie/ and list them here, same as
+               terra.html/espinosa.html. -->
+          <div class="type-detail__slide-image" id="image-slide" style="--img-slide-height: 120vh; --img-slide-bg: #e8ebe9;">
+            <div class="type-detail__img-slider">
+              <img src="/typefaces/img/Sinfonie/Sinfonie00.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie01.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie02.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie03.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie04.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie05.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie06.png" alt="">
+              <img src="/typefaces/img/Sinfonie/Sinfonie07.png" alt="">
             </div>
+            <div class="type-detail__img-slider-dots"></div>
+
           </div>
-                    <div class="type-detail__random-text">
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Die Zauberflöte</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Antonín Dvořák, <br>From the New World</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Tristan und Isolde</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Le Sacre du printemps</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Das Lied von der Erde</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Jean Sibelius, <br>Finlandia</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Götterdämmerung</p>
-                      <p class="type-detail__sample-text" style="font-size: calc(12rem * var(--sample-scale, 1));">Carmina Burana</p>
+
+          <div class="type-detail__slide-info" id="information">
+            <div class="type-detail__info-fulltext">
+              <p>Sinfonie is a serif typeface designed for the Philharmonic Society,
+  the pseudo philharmonic orchestra. The condensed proportions of
+  typeface and its tall x-height reflect the verticality of a concert hall,
+  structured, upright, and precisely tuned. The design is built around
+  the principle of optical sizing: each variant is drawn independently to
+  serve its specific context, from large-scale titles to small program notes.</p>
+  <p>At display sizes, Sinfonie Title carries extreme contrast and tightly
+  condensed letterforms, producing sharp visual tension suited to posters
+  and headlines. As the size decreases through Head, Subhead, Body,
+  and Caption, the contrast gradually softens, the x-height moderates,
+  and the proportions open to maintain clarity. Sinfonie Caption,
+  the smallest optical size, is drawn with low contrast and balanced
+  widths, prioritizing legibility in the conditions where it will most often
+  be read at the dimly lit seats of a concert hall.</p>
+            </div>
+            <div class="type-detail__info-subtext">
+              <p id="info-styles-count">1 Family, 5 Styles</p>
+              <p id="info-glyph-count">222 Glyphs</p>
+              <p id="info-lang-toggle">70 languages</p>
+              <p id="info-lang-list">Afrikaans, Albanian, Asu, Basque, Bemba, Bena, Breton, Chiga, Cornish, Czech, Dutch, Embu, English, Estonian, Filipino, Finnish, Friulian, Galician, German, Gusii, Indonesian, Irish, Italian, Kabuverdianu, Kalenjin, Kamba, Kikuyu, Kinyarwanda, Luo, Luxembourgish, Luyia, Machame, Makhuwa-Meetto, Makonde, Malagasy, Manx, Meru, Morisyen, North Ndebele, Nyankole, Oromo, Portuguese, Quechua, Romansh, Rombo, Rundi, Rwa, Samburu, Sango, Sangu, Scottish Gaelic, Sena, Shambala, Shona, Slovak, Slovenian, Soga, Somali, Spanish, Swahili, Swedish, Swiss German, Taita, Teso, Turkish, Uzbek (Latin), Volapük, Vunjo, Walser, Zulu</p>
+              <p id="info-designer">Designed by Chae Ahn</p>
+              <p id="info-mentor">Mentored by Kai Bernau</p>
+            </div>
           </div>
         </div>
 
-        <div class="type-detail__style-preview" id="sinfonie-head-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Head';">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Sinfonie Heading Display</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
-                  <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
-                  <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
-                  <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
-                  <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+        <!-- ============ INSTANCES (style-preview blocks) ============ -->
+        <div class="type-detail__slide-instances" id="instances-slide">
+          <div class="type-detail__style-preview" id="sinfonie-title-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Title';">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Sinfonie Title Display</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
+                    <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
+                    <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
+                    <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
+                    <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
+                      <div class="type-detail__random-text">
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Die Zauberflöte</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Antonín Dvořák, <br>From the New World</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Tristan und Isolde</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Le Sacre du printemps</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Das Lied von der Erde</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Jean Sibelius, <br>Finlandia</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Götterdämmerung</p>
+                        <p class="type-detail__sample-text" style="font-size: calc(10rem * var(--sample-scale, 1));">Carmina Burana</p>
+            </div>
           </div>
-                    <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Maria Callas, <br>Casta Diva, 1954</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Camille Saint-Saëns, <br>Carnival of the Animals, 1886</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Richard Wagner, <br>Tristan und Isolde, 1865</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Pyotr Ilyich Tchaikovsky, <br>Swan Lake, 1876</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Dmitri Shostakovich, <br>String Quartet No. 8, 1960</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Giuseppe Verdi, <br>La Traviata, 1853</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Louis Armstrong, <br>What a Wonderful World, 1967</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Nadia Boulanger, <br>teaching studio, Paris, 1921</p>
-          </div>
-        </div>
 
-        <div class="type-detail__style-preview" id="sinfonie-subhead-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Subhead';">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Sinfonie Subheading Display</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
-                  <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
-                  <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
-                  <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
-                  <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+          <div class="type-detail__style-preview" id="sinfonie-head-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Head';">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Sinfonie Heading Display</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
+                    <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
+                    <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
+                    <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
+                    <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
+                      <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Maria Callas, <br>Casta Diva, 1954</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Camille Saint-Saëns, <br>Carnival of the Animals, 1886</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Richard Wagner, <br>Tristan und Isolde, 1865</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Pyotr Ilyich Tchaikovsky, <br>Swan Lake, 1876</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Dmitri Shostakovich, <br>String Quartet No. 8, 1960</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Giuseppe Verdi, <br>La Traviata, 1853</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Louis Armstrong, <br>What a Wonderful World, 1967</p>
+              <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Nadia Boulanger, <br>teaching studio, Paris, 1921</p>
+            </div>
           </div>
-                    <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Programmheft zur Uraufführung einer<br>Displayschrift in vier Sätzen, op.&nbsp;1</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Premiere: a display typeface in four movements<br>for large formats, Op.&nbsp;1</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Zur Uraufführung gelangt eine Displayschrift<br>in vier Sätzen, op.&nbsp;1</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">The Premiere, Op.&nbsp;1: four movements<br>for letters, numerals and accents</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Sinfonie für Schrift und Satz in vier Sätzen,<br>op.&nbsp;1 · Uraufführung</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">A display typeface in four movements, Op.&nbsp;1<br>premiered within these programme notes</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Programmheft zur Uraufführung, op.&nbsp;1<br>Displayschrift in vier Sätzen, ohne Pause</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">First performance: a display typeface<br>in four movements, Op.&nbsp;1</p>
-          </div>
-        </div>
 
-        <div class="type-detail__style-preview" id="sinfonie-body-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Body';">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Sinfonie Body Text</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
-                  <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
-                  <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
-                  <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
-                  <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+          <div class="type-detail__style-preview" id="sinfonie-subhead-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Subhead';">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Sinfonie Subheading Display</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
+                    <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
+                    <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
+                    <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
+                    <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
+                      <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Programmheft zur Uraufführung einer<br>Displayschrift in vier Sätzen, op.&nbsp;1</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Premiere: a display typeface in four movements<br>for large formats, Op.&nbsp;1</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Zur Uraufführung gelangt eine Displayschrift<br>in vier Sätzen, op.&nbsp;1</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">The Premiere, Op.&nbsp;1: four movements<br>for letters, numerals and accents</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Sinfonie für Schrift und Satz in vier Sätzen,<br>op.&nbsp;1 · Uraufführung</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">A display typeface in four movements, Op.&nbsp;1<br>premiered within these programme notes</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Programmheft zur Uraufführung, op.&nbsp;1<br>Displayschrift in vier Sätzen, ohne Pause</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">First performance: a display typeface<br>in four movements, Op.&nbsp;1</p>
+            </div>
           </div>
-                    <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The rehearsal ran long, but no one thought to say so out loud.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The choirboy's voice broke mid-solo, and the congregation pretended not to notice.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">She wrote the melody first and the words after, which her teacher always said was backward, though it was the only way she ever finished anything.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The record skipped on the same note every time, and eventually it became the note they waited for.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The silence after the final chord lasted longer than the piece itself.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">He tuned the guitar by ear, never trusting the tuner, not even once.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The brass section came in a measure early at the wedding, and the bride, for reasons no one quite understood, began to cry.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">She kept time with her foot, though no one could see it under the piano.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Written during Antonín Dvořák's residency in the United States, the Symphony No. 9 draws on the melodic character of African American spirituals and Native American music the composer encountered abroad, filtered through a distinctly Bohemian sense of harmony and orchestral color. Its themes, by turns yearning and triumphant, have since become so familiar that audiences often forget how strange and searching the piece must have sounded at its 1893 premiere.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Clara Wieck Schumann began performing publicly at the age of nine and was, by her late teens, among the most celebrated pianists in Europe, admired by audiences who often had no idea she also composed. Married to Robert Schumann and later a close friend and champion of Johannes Brahms, she continued to concertize for decades after her husband's death, supporting her family through a touring career that spanned nearly six decades.</p>
-          </div>
-        </div>
 
-        <div class="type-detail__style-preview" id="sinfonie-caption-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Caption';">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Sinfonie Caption Text</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
-                  <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
-                  <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
-                  <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
-                  <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
-                </ul>
-              </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+          <div class="type-detail__style-preview" id="sinfonie-body-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Body';">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Sinfonie Body Text</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
+                    <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
+                    <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
+                    <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
+                    <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
+                      <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The rehearsal ran long, but no one thought to say so out loud.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The choirboy's voice broke mid-solo, and the congregation pretended not to notice.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">She wrote the melody first and the words after, which her teacher always said was backward, though it was the only way she ever finished anything.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The record skipped on the same note every time, and eventually it became the note they waited for.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The silence after the final chord lasted longer than the piece itself.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">He tuned the guitar by ear, never trusting the tuner, not even once.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The brass section came in a measure early at the wedding, and the bride, for reasons no one quite understood, began to cry.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">She kept time with her foot, though no one could see it under the piano.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Written during Antonín Dvořák's residency in the United States, the Symphony No. 9 draws on the melodic character of African American spirituals and Native American music the composer encountered abroad, filtered through a distinctly Bohemian sense of harmony and orchestral color. Its themes, by turns yearning and triumphant, have since become so familiar that audiences often forget how strange and searching the piece must have sounded at its 1893 premiere.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Clara Wieck Schumann began performing publicly at the age of nine and was, by her late teens, among the most celebrated pianists in Europe, admired by audiences who often had no idea she also composed. Married to Robert Schumann and later a close friend and champion of Johannes Brahms, she continued to concertize for decades after her husband's death, supporting her family through a touring career that spanned nearly six decades.</p>
+            </div>
           </div>
-                    <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">The trumpet came in a beat late, and somehow it sounded intentional.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">The choir rehearsed in the basement, where the acoustics, everyone agreed, were somehow better.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(2.5rem * var(--sample-scale, 1));">He kept his father's violin in its case for twenty years before he finally learned to play it, badly, and beautifully, all at once.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">The organist played through the blackout, by memory, until the lights came back.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">The same eight bars, repeated so often, began to feel like a question.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">She could never remember the words to the anthem, only the tune.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">The orchestra disbanded the year the hall was condemned, though a few of them kept meeting anyway, in someone's living room, out of habit.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">No one clapped until the conductor's hands came down.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Maurice Ravel described Boléro as an experiment in orchestration rather than composition: a single melody, repeated without development, passed gradually across the orchestra's sections while a snare drum keeps an unbroken rhythm underneath. He is said to have been surprised by its enormous popularity, noting once that most orchestras don't want to play it, considering it to contain no actual music.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Duke Ellington led his orchestra for nearly fifty years, writing and arranging thousands of compositions that blurred the line between jazz and concert music long before critics had a name for it. He preferred the term "American Music" to any narrower label, and continued composing new works, including a series of sacred concerts, until the final months of his life.</p>
+
+          <div class="type-detail__style-preview" id="sinfonie-caption-preview" data-weight="400" data-font-style="normal" style="--type-family: 'Sinfonie Caption';">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Sinfonie Caption Text</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
+                    <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
+                    <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
+                    <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
+                    <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+                      <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">The trumpet came in a beat late, and somehow it sounded intentional.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">The choir rehearsed in the basement, where the acoustics, everyone agreed, were somehow better.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">He kept his father's violin in its case for twenty years before he finally learned to play it, badly, and beautifully, all at once.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">The organist played through the blackout, by memory, until the lights came back.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">The same eight bars, repeated so often, began to feel like a question.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">She could never remember the words to the anthem, only the tune.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">The orchestra disbanded the year the hall was condemned, though a few of them kept meeting anyway, in someone's living room, out of habit.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">No one clapped until the conductor's hands came down.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Maurice Ravel described Boléro as an experiment in orchestration rather than composition: a single melody, repeated without development, passed gradually across the orchestra's sections while a snare drum keeps an unbroken rhythm underneath. He is said to have been surprised by its enormous popularity, noting once that most orchestras don't want to play it, considering it to contain no actual music.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Duke Ellington led his orchestra for nearly fifty years, writing and arranging thousands of compositions that blurred the line between jazz and concert music long before critics had a name for it. He preferred the term "American Music" to any narrower label, and continued composing new works, including a series of sacred concerts, until the final months of his life.</p>
+            </div>
           </div>
         </div>
 
@@ -380,50 +430,890 @@
 </div>
           </div>
 
-        <!-- ============ SLIDE 3: TYPE IN USE ============
-             TODO: no Sinfonie specimen images yet — add them to
-             typefaces/img/Sinfonie/ and list them here, same as
-             terra.html/espinosa.html. -->
-        <div class="type-detail__slide-image" id="image-slide" style="--img-slide-height: 120vh; --img-slide-bg: #e8ebe9;">
-          <div class="type-detail__img-slider">
-            <img src="/typefaces/img/Sinfonie/Sinfonie00.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie01.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie02.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie03.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie04.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie05.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie06.png" alt="">
-            <img src="/typefaces/img/Sinfonie/Sinfonie07.png" alt="">
+        <!-- ============ GLYPHS (built from Sinfonie-01-Title.woff2's actual cmap) ============ -->
+        <div class="type-detail__slide-glyphs" id="glyphs-slide">
+          <div class="type-detail__glyphs-weight">
+            <div class="type-detail__dropdown">
+              <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                <span class="type-detail__dropdown-label">Sinfonie Title Display</span>
+                <span class="type-detail__dropdown-arrow"></span>
+              </button>
+              <ul class="type-detail__dropdown-list" role="listbox">
+                <li><button data-style="sinfonie-title">Sinfonie Title Display</button></li>
+                <li><button data-style="sinfonie-head">Sinfonie Heading Display</button></li>
+                <li><button data-style="sinfonie-subhead">Sinfonie Subheading Display</button></li>
+                <li><button data-style="sinfonie-body">Sinfonie Body Text</button></li>
+                <li><button data-style="sinfonie-caption">Sinfonie Caption Text</button></li>
+              </ul>
+            </div>
           </div>
-          <div class="type-detail__img-slider-dots"></div>
 
-        </div>
-
-        <!-- ============ SLIDE 4: INFORMATION ============ -->
-        <div class="type-detail__slide-info" id="information">
-          <div class="type-detail__info-fulltext">
-            <p>Sinfonie is a serif typeface designed for the Philharmonic Society,
-the pseudo philharmonic orchestra. The condensed proportions of
-typeface and its tall x-height reflect the verticality of a concert hall,
-structured, upright, and precisely tuned. The design is built around
-the principle of optical sizing: each variant is drawn independently to
-serve its specific context, from large-scale titles to small program notes.</p>
-<p>At display sizes, Sinfonie Title carries extreme contrast and tightly
-condensed letterforms, producing sharp visual tension suited to posters
-and headlines. As the size decreases through Head, Subhead, Body,
-and Caption, the contrast gradually softens, the x-height moderates,
-and the proportions open to maintain clarity. Sinfonie Caption,
-the smallest optical size, is drawn with low contrast and balanced
-widths, prioritizing legibility in the conditions where it will most often
-be read at the dimly lit seats of a concert hall.</p>
+          <div class="type-detail__glyphs-preview" id="glyphs-preview">
+            <span class="type-detail__glyphs-preview-char"></span>
           </div>
-          <div class="type-detail__info-subtext">
-            <p id="info-styles-count">1 Family, 5 Styles</p>
-            <p id="info-glyph-count">222 Glyphs</p>
-            <p id="info-lang-toggle">70 languages</p>
-            <p id="info-lang-list">Afrikaans, Albanian, Asu, Basque, Bemba, Bena, Breton, Chiga, Cornish, Czech, Dutch, Embu, English, Estonian, Filipino, Finnish, Friulian, Galician, German, Gusii, Indonesian, Irish, Italian, Kabuverdianu, Kalenjin, Kamba, Kikuyu, Kinyarwanda, Luo, Luxembourgish, Luyia, Machame, Makhuwa-Meetto, Makonde, Malagasy, Manx, Meru, Morisyen, North Ndebele, Nyankole, Oromo, Portuguese, Quechua, Romansh, Rombo, Rundi, Rwa, Samburu, Sango, Sangu, Scottish Gaelic, Sena, Shambala, Shona, Slovak, Slovenian, Soga, Somali, Spanish, Swahili, Swedish, Swiss German, Taita, Teso, Turkish, Uzbek (Latin), Volapük, Vunjo, Walser, Zulu</p>
-            <p id="info-designer">Designed by Chae Ahn</p>
-            <p id="info-mentor">Mentored by Kai Bernau</p>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Uppercase</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">A</span>
+                <span class="type-detail__glyphs-code">U+0041</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">B</span>
+                <span class="type-detail__glyphs-code">U+0042</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">C</span>
+                <span class="type-detail__glyphs-code">U+0043</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">D</span>
+                <span class="type-detail__glyphs-code">U+0044</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">E</span>
+                <span class="type-detail__glyphs-code">U+0045</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">F</span>
+                <span class="type-detail__glyphs-code">U+0046</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">G</span>
+                <span class="type-detail__glyphs-code">U+0047</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">H</span>
+                <span class="type-detail__glyphs-code">U+0048</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">I</span>
+                <span class="type-detail__glyphs-code">U+0049</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">J</span>
+                <span class="type-detail__glyphs-code">U+004A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">K</span>
+                <span class="type-detail__glyphs-code">U+004B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">L</span>
+                <span class="type-detail__glyphs-code">U+004C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">M</span>
+                <span class="type-detail__glyphs-code">U+004D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">N</span>
+                <span class="type-detail__glyphs-code">U+004E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">O</span>
+                <span class="type-detail__glyphs-code">U+004F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">P</span>
+                <span class="type-detail__glyphs-code">U+0050</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Q</span>
+                <span class="type-detail__glyphs-code">U+0051</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">R</span>
+                <span class="type-detail__glyphs-code">U+0052</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">S</span>
+                <span class="type-detail__glyphs-code">U+0053</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">T</span>
+                <span class="type-detail__glyphs-code">U+0054</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">U</span>
+                <span class="type-detail__glyphs-code">U+0055</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">V</span>
+                <span class="type-detail__glyphs-code">U+0056</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">W</span>
+                <span class="type-detail__glyphs-code">U+0057</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">X</span>
+                <span class="type-detail__glyphs-code">U+0058</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Y</span>
+                <span class="type-detail__glyphs-code">U+0059</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Z</span>
+                <span class="type-detail__glyphs-code">U+005A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Lowercase</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">a</span>
+                <span class="type-detail__glyphs-code">U+0061</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">b</span>
+                <span class="type-detail__glyphs-code">U+0062</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">c</span>
+                <span class="type-detail__glyphs-code">U+0063</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">d</span>
+                <span class="type-detail__glyphs-code">U+0064</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">e</span>
+                <span class="type-detail__glyphs-code">U+0065</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">f</span>
+                <span class="type-detail__glyphs-code">U+0066</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">g</span>
+                <span class="type-detail__glyphs-code">U+0067</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">h</span>
+                <span class="type-detail__glyphs-code">U+0068</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">i</span>
+                <span class="type-detail__glyphs-code">U+0069</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">j</span>
+                <span class="type-detail__glyphs-code">U+006A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">k</span>
+                <span class="type-detail__glyphs-code">U+006B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">l</span>
+                <span class="type-detail__glyphs-code">U+006C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">m</span>
+                <span class="type-detail__glyphs-code">U+006D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">n</span>
+                <span class="type-detail__glyphs-code">U+006E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">o</span>
+                <span class="type-detail__glyphs-code">U+006F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">p</span>
+                <span class="type-detail__glyphs-code">U+0070</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">q</span>
+                <span class="type-detail__glyphs-code">U+0071</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">r</span>
+                <span class="type-detail__glyphs-code">U+0072</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">s</span>
+                <span class="type-detail__glyphs-code">U+0073</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">t</span>
+                <span class="type-detail__glyphs-code">U+0074</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">u</span>
+                <span class="type-detail__glyphs-code">U+0075</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">v</span>
+                <span class="type-detail__glyphs-code">U+0076</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">w</span>
+                <span class="type-detail__glyphs-code">U+0077</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">x</span>
+                <span class="type-detail__glyphs-code">U+0078</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">y</span>
+                <span class="type-detail__glyphs-code">U+0079</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">z</span>
+                <span class="type-detail__glyphs-code">U+007A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Numbers</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">0</span>
+                <span class="type-detail__glyphs-code">U+0030</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">1</span>
+                <span class="type-detail__glyphs-code">U+0031</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">2</span>
+                <span class="type-detail__glyphs-code">U+0032</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">3</span>
+                <span class="type-detail__glyphs-code">U+0033</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">4</span>
+                <span class="type-detail__glyphs-code">U+0034</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">5</span>
+                <span class="type-detail__glyphs-code">U+0035</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">6</span>
+                <span class="type-detail__glyphs-code">U+0036</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">7</span>
+                <span class="type-detail__glyphs-code">U+0037</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">8</span>
+                <span class="type-detail__glyphs-code">U+0038</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">9</span>
+                <span class="type-detail__glyphs-code">U+0039</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Uppercase Accents</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">À</span>
+                <span class="type-detail__glyphs-code">U+00C0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Á</span>
+                <span class="type-detail__glyphs-code">U+00C1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Â</span>
+                <span class="type-detail__glyphs-code">U+00C2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ã</span>
+                <span class="type-detail__glyphs-code">U+00C3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ä</span>
+                <span class="type-detail__glyphs-code">U+00C4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Å</span>
+                <span class="type-detail__glyphs-code">U+00C5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ç</span>
+                <span class="type-detail__glyphs-code">U+00C7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">È</span>
+                <span class="type-detail__glyphs-code">U+00C8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">É</span>
+                <span class="type-detail__glyphs-code">U+00C9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ê</span>
+                <span class="type-detail__glyphs-code">U+00CA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ë</span>
+                <span class="type-detail__glyphs-code">U+00CB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ì</span>
+                <span class="type-detail__glyphs-code">U+00CC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Í</span>
+                <span class="type-detail__glyphs-code">U+00CD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Î</span>
+                <span class="type-detail__glyphs-code">U+00CE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ï</span>
+                <span class="type-detail__glyphs-code">U+00CF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ñ</span>
+                <span class="type-detail__glyphs-code">U+00D1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ò</span>
+                <span class="type-detail__glyphs-code">U+00D2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ó</span>
+                <span class="type-detail__glyphs-code">U+00D3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ô</span>
+                <span class="type-detail__glyphs-code">U+00D4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Õ</span>
+                <span class="type-detail__glyphs-code">U+00D5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ö</span>
+                <span class="type-detail__glyphs-code">U+00D6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ù</span>
+                <span class="type-detail__glyphs-code">U+00D9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ú</span>
+                <span class="type-detail__glyphs-code">U+00DA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Û</span>
+                <span class="type-detail__glyphs-code">U+00DB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ü</span>
+                <span class="type-detail__glyphs-code">U+00DC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ý</span>
+                <span class="type-detail__glyphs-code">U+00DD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ą</span>
+                <span class="type-detail__glyphs-code">U+0104</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ć</span>
+                <span class="type-detail__glyphs-code">U+0106</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĉ</span>
+                <span class="type-detail__glyphs-code">U+0108</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Č</span>
+                <span class="type-detail__glyphs-code">U+010C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ď</span>
+                <span class="type-detail__glyphs-code">U+010E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ė</span>
+                <span class="type-detail__glyphs-code">U+0116</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ę</span>
+                <span class="type-detail__glyphs-code">U+0118</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ě</span>
+                <span class="type-detail__glyphs-code">U+011A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĝ</span>
+                <span class="type-detail__glyphs-code">U+011C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ğ</span>
+                <span class="type-detail__glyphs-code">U+011E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĥ</span>
+                <span class="type-detail__glyphs-code">U+0124</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĩ</span>
+                <span class="type-detail__glyphs-code">U+0128</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">İ</span>
+                <span class="type-detail__glyphs-code">U+0130</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĵ</span>
+                <span class="type-detail__glyphs-code">U+0134</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĺ</span>
+                <span class="type-detail__glyphs-code">U+0139</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ľ</span>
+                <span class="type-detail__glyphs-code">U+013D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ł</span>
+                <span class="type-detail__glyphs-code">U+0141</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ń</span>
+                <span class="type-detail__glyphs-code">U+0143</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ň</span>
+                <span class="type-detail__glyphs-code">U+0147</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Œ</span>
+                <span class="type-detail__glyphs-code">U+0152</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŕ</span>
+                <span class="type-detail__glyphs-code">U+0154</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ř</span>
+                <span class="type-detail__glyphs-code">U+0158</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ś</span>
+                <span class="type-detail__glyphs-code">U+015A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŝ</span>
+                <span class="type-detail__glyphs-code">U+015C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ş</span>
+                <span class="type-detail__glyphs-code">U+015E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Š</span>
+                <span class="type-detail__glyphs-code">U+0160</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ť</span>
+                <span class="type-detail__glyphs-code">U+0164</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ũ</span>
+                <span class="type-detail__glyphs-code">U+0168</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ů</span>
+                <span class="type-detail__glyphs-code">U+016E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŵ</span>
+                <span class="type-detail__glyphs-code">U+0174</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŷ</span>
+                <span class="type-detail__glyphs-code">U+0176</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ÿ</span>
+                <span class="type-detail__glyphs-code">U+0178</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ź</span>
+                <span class="type-detail__glyphs-code">U+0179</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ż</span>
+                <span class="type-detail__glyphs-code">U+017B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ž</span>
+                <span class="type-detail__glyphs-code">U+017D</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Lowercase Accents</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ß</span>
+                <span class="type-detail__glyphs-code">U+00DF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">à</span>
+                <span class="type-detail__glyphs-code">U+00E0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">á</span>
+                <span class="type-detail__glyphs-code">U+00E1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">â</span>
+                <span class="type-detail__glyphs-code">U+00E2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ã</span>
+                <span class="type-detail__glyphs-code">U+00E3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ä</span>
+                <span class="type-detail__glyphs-code">U+00E4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">å</span>
+                <span class="type-detail__glyphs-code">U+00E5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ç</span>
+                <span class="type-detail__glyphs-code">U+00E7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">è</span>
+                <span class="type-detail__glyphs-code">U+00E8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">é</span>
+                <span class="type-detail__glyphs-code">U+00E9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ê</span>
+                <span class="type-detail__glyphs-code">U+00EA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ë</span>
+                <span class="type-detail__glyphs-code">U+00EB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ì</span>
+                <span class="type-detail__glyphs-code">U+00EC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">í</span>
+                <span class="type-detail__glyphs-code">U+00ED</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">î</span>
+                <span class="type-detail__glyphs-code">U+00EE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ï</span>
+                <span class="type-detail__glyphs-code">U+00EF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ñ</span>
+                <span class="type-detail__glyphs-code">U+00F1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ò</span>
+                <span class="type-detail__glyphs-code">U+00F2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ó</span>
+                <span class="type-detail__glyphs-code">U+00F3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ô</span>
+                <span class="type-detail__glyphs-code">U+00F4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">õ</span>
+                <span class="type-detail__glyphs-code">U+00F5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ö</span>
+                <span class="type-detail__glyphs-code">U+00F6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ù</span>
+                <span class="type-detail__glyphs-code">U+00F9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ú</span>
+                <span class="type-detail__glyphs-code">U+00FA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">û</span>
+                <span class="type-detail__glyphs-code">U+00FB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ü</span>
+                <span class="type-detail__glyphs-code">U+00FC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ý</span>
+                <span class="type-detail__glyphs-code">U+00FD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ÿ</span>
+                <span class="type-detail__glyphs-code">U+00FF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ą</span>
+                <span class="type-detail__glyphs-code">U+0105</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ć</span>
+                <span class="type-detail__glyphs-code">U+0107</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĉ</span>
+                <span class="type-detail__glyphs-code">U+0109</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">č</span>
+                <span class="type-detail__glyphs-code">U+010D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ď</span>
+                <span class="type-detail__glyphs-code">U+010F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ė</span>
+                <span class="type-detail__glyphs-code">U+0117</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ę</span>
+                <span class="type-detail__glyphs-code">U+0119</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ě</span>
+                <span class="type-detail__glyphs-code">U+011B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĝ</span>
+                <span class="type-detail__glyphs-code">U+011D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ğ</span>
+                <span class="type-detail__glyphs-code">U+011F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĩ</span>
+                <span class="type-detail__glyphs-code">U+0129</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ı</span>
+                <span class="type-detail__glyphs-code">U+0131</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĵ</span>
+                <span class="type-detail__glyphs-code">U+0135</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĺ</span>
+                <span class="type-detail__glyphs-code">U+013A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ľ</span>
+                <span class="type-detail__glyphs-code">U+013E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ł</span>
+                <span class="type-detail__glyphs-code">U+0142</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ń</span>
+                <span class="type-detail__glyphs-code">U+0144</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ň</span>
+                <span class="type-detail__glyphs-code">U+0148</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">œ</span>
+                <span class="type-detail__glyphs-code">U+0153</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŕ</span>
+                <span class="type-detail__glyphs-code">U+0155</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ř</span>
+                <span class="type-detail__glyphs-code">U+0159</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ś</span>
+                <span class="type-detail__glyphs-code">U+015B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŝ</span>
+                <span class="type-detail__glyphs-code">U+015D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ş</span>
+                <span class="type-detail__glyphs-code">U+015F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">š</span>
+                <span class="type-detail__glyphs-code">U+0161</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ť</span>
+                <span class="type-detail__glyphs-code">U+0165</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ũ</span>
+                <span class="type-detail__glyphs-code">U+0169</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ů</span>
+                <span class="type-detail__glyphs-code">U+016F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŵ</span>
+                <span class="type-detail__glyphs-code">U+0175</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŷ</span>
+                <span class="type-detail__glyphs-code">U+0177</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ź</span>
+                <span class="type-detail__glyphs-code">U+017A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ż</span>
+                <span class="type-detail__glyphs-code">U+017C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ž</span>
+                <span class="type-detail__glyphs-code">U+017E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ȷ</span>
+                <span class="type-detail__glyphs-code">U+0237</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ṅ</span>
+                <span class="type-detail__glyphs-code">U+1E45</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Punctuation & Symbols</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">!</span>
+                <span class="type-detail__glyphs-code">U+0021</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">(</span>
+                <span class="type-detail__glyphs-code">U+0028</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">)</span>
+                <span class="type-detail__glyphs-code">U+0029</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">,</span>
+                <span class="type-detail__glyphs-code">U+002C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">-</span>
+                <span class="type-detail__glyphs-code">U+002D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">.</span>
+                <span class="type-detail__glyphs-code">U+002E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">/</span>
+                <span class="type-detail__glyphs-code">U+002F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">:</span>
+                <span class="type-detail__glyphs-code">U+003A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">;</span>
+                <span class="type-detail__glyphs-code">U+003B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">?</span>
+                <span class="type-detail__glyphs-code">U+003F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">\</span>
+                <span class="type-detail__glyphs-code">U+005C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">_</span>
+                <span class="type-detail__glyphs-code">U+005F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">«</span>
+                <span class="type-detail__glyphs-code">U+00AB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">»</span>
+                <span class="type-detail__glyphs-code">U+00BB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">–</span>
+                <span class="type-detail__glyphs-code">U+2013</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">—</span>
+                <span class="type-detail__glyphs-code">U+2014</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">‘</span>
+                <span class="type-detail__glyphs-code">U+2018</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">’</span>
+                <span class="type-detail__glyphs-code">U+2019</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">“</span>
+                <span class="type-detail__glyphs-code">U+201C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">”</span>
+                <span class="type-detail__glyphs-code">U+201D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">„</span>
+                <span class="type-detail__glyphs-code">U+201E</span>
+              </div>
+            </div>
           </div>
         </div>
 

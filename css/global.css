@@ -13,7 +13,7 @@
 }
 
 :root {
-  --white: ghostwhite;
+  --white: rgb(245, 245, 245);
   --black: #000000;
   --bg: var(--white);
   --fg: var(--black);
@@ -451,7 +451,6 @@ svg#canvas {
 .graphics-grid__item:nth-child(20) {
   animation-delay: 0.95s;
 }
-
 
 @media (max-width: 768px) {
   body {

@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chae Ahn</title>
-    <script src="/js/access-gate.js"></script>
     <link rel="stylesheet" href="/css/global.css">
     <link rel="stylesheet" href="/css/font-face.css">
     <link rel="stylesheet" href="/css/typeface-detail.css">
@@ -24,8 +23,9 @@
          not exposed as its own slide yet. -->
     <div class="type-detail__nav">
       <button data-target="styles-slide">Styles</button>
-      <button data-target="image-slide">Type in use</button>
-      <button data-target="information">Information</button>
+      <button data-target="inuse-info-slide">Type In Use</button>
+      <button data-target="instances-slide">Instances</button>
+      <button data-target="glyphs-slide">Glyphs</button>
     </div>
 
     <!-- ============ MAIN CONTENT: 4 full-screen slides ============ -->
@@ -44,299 +44,1691 @@
           <p id="eriksson-extrabold" data-weight="800" data-font-style="normal" style="font-size: calc(6rem * var(--sample-scale, 1));">Eriksson ExtraBold</p>
         </div>
 
-        <!-- ============ STYLE PREVIEWS (5 blocks, one per Eriksson weight) ============ -->
-        <div class="type-detail__style-preview" id="eriksson-light-preview" data-weight="300" data-font-style="normal">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Eriksson Light</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="eriksson-light">Eriksson Light</button></li>
-                  <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
-                  <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
-                  <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
-                  <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
-                </ul>
+        <!-- ============ TYPE IN USE + INFORMATION (70% / 30%) ============ -->
+        <div class="type-detail__slide-inuse-info" id="inuse-info-slide">
+          <div class="type-detail__slide-image" id="image-slide" style="--img-slide-height: 120vh;">
+            <div class="type-detail__img-slider">
+              <img src="/typefaces/img/Eriksson/Eriksson-1.png" alt="">
+              <img src="/typefaces/img/Eriksson/Eriksson-2.png" alt="">
+              <img src="/typefaces/img/Eriksson/Eriksson-3.png" alt="">
+              <img src="/typefaces/img/Eriksson/Eriksson-4.png" alt="">
+              <img src="/typefaces/img/Eriksson/Eriksson-5.png" alt="">
+            </div>
+            <div class="type-detail__img-slider-dots"></div>
+
+          </div>
+
+          <div class="type-detail__slide-info" id="information">
+            <div class="type-detail__info-fulltext">
+              <p>Eriksson is a digital revival of the typewriter face used in PD-4, a Swedish Commodore 64 fanzine typed in 1989 on a Brother AX-15. Named after its editor, Ulf Eriksson, it was digitized from scanned pages and keeps the character of daisy wheel printing: the even texture of physical impact, subtle shifts in ink density, and the steady weight of typewriter letterforms. The original existed in a single weight, and Eriksson expands it into Light, Regular, and Bold. The Regular stays close to the source, while Light and Bold open it up to editorial layouts, branding, and interfaces. The family comes in two versions. The monospaced version keeps the uniform width of the typewriter and suits code, technical documentation, and tabular settings. The optically adjusted version refines the spacing for running text and display, balancing historical character with typographic refinement.</p>
+            </div>
+            <div class="type-detail__info-subtext">
+              <p id="info-styles-count">1 Family, 5 Styles</p>
+              <p id="info-glyph-count">348 Glyphs</p>
+              <p id="info-lang-toggle">93 Languages</p>
+              <p id="info-designer">Designed by Chae Ahn</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ INSTANCES (style-preview blocks) ============ -->
+        <div class="type-detail__slide-instances" id="instances-slide">
+          <div class="type-detail__style-preview" id="eriksson-light-preview" data-weight="300" data-font-style="normal">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Eriksson Light</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="eriksson-light">Eriksson Light</button></li>
+                    <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
+                    <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
+                    <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
+                    <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+            </div>
+            <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">PD-bibliotek</p>
+              <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Datormässa i Stockholm</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Jan Swartling, Commodores pr-chef.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Ska Commodore 65 ta över efter 64:an?</p>
+              <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Skriv helst brev!</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Ingen mer rabatt från HK Electronics — no more discount, they said.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Detta dementerade han dock bestämt — Jan firmly denied this, though, when I later asked.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Jag ber att få hälsa Datahackerns medlemmar välkomna — welcoming old members to this new club.</p>
+            </div>
+          </div>
+
+          <div class="type-detail__style-preview" id="eriksson-regular-preview" data-weight="400" data-font-style="normal">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Eriksson Regular</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="eriksson-light">Eriksson Light</button></li>
+                    <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
+                    <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
+                    <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
+                    <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Jan Swartling, Commodores pr-chef.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Ska Commodore 65 ta över efter 64:an?</p>
+              <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Skriv helst brev!</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Ingen mer rabatt från HK Electronics — no more discount, they said.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Detta dementerade han dock bestämt — Jan firmly denied this, though, when I later asked.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Jag ber att få hälsa Datahackerns medlemmar välkomna — welcoming old members to this new club.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Programmet måste alltid börja med rad noll — the listing simply won't stop otherwise.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">The fair was rather dull, meant more for serious office-computer users than hobbyists.</p>
+            </div>
+          </div>
+
+          <div class="type-detail__style-preview" id="eriksson-medium-preview" data-weight="500" data-font-style="normal">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Eriksson Medium</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="eriksson-light">Eriksson Light</button></li>
+                    <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
+                    <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
+                    <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
+                    <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Skriv helst brev!</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Ingen mer rabatt från HK Electronics — no more discount, they said.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Detta dementerade han dock bestämt — Jan firmly denied this, though, when I later asked.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Jag ber att få hälsa Datahackerns medlemmar välkomna — welcoming old members to this new club.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Programmet måste alltid börja med rad noll — the listing simply won't stop otherwise.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">The fair was rather dull, meant more for serious office-computer users than hobbyists.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Spara programmet på band eller disk — save the program to tape or disk, the manual insists.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Jag beklagar att det kanske är lite magert innehåll den här gången, men det beror helt på tidsbrist — I'm sorry the content feels a little thin this time, but more will follow in the next issue, I promise.</p>
+            </div>
+          </div>
+
+          <div class="type-detail__style-preview" id="eriksson-bold-preview" data-weight="700" data-font-style="normal">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Eriksson Bold</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="eriksson-light">Eriksson Light</button></li>
+                    <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
+                    <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
+                    <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
+                    <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Detta dementerade han dock bestämt — Jan firmly denied this, though, when I later asked.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Jag ber att få hälsa Datahackerns medlemmar välkomna — welcoming old members to this new club.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Programmet måste alltid börja med rad noll — the listing simply won't stop otherwise.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">The fair was rather dull, meant more for serious office-computer users than hobbyists.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Spara programmet på band eller disk — save the program to tape or disk, the manual insists.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Jag beklagar att det kanske är lite magert innehåll den här gången, men det beror helt på tidsbrist — I'm sorry the content feels a little thin this time, but more will follow in the next issue, I promise.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">PD-bibliotek</p>
+              <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Datormässa i Stockholm</p>
+            </div>
+          </div>
+
+          <div class="type-detail__style-preview" id="eriksson-extrabold-preview" data-weight="800" data-font-style="normal">
+            <div class="type-detail__parameter">
+              <div class="type-detail__controls">
+                <div class="type-detail__dropdown">
+                  <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="type-detail__dropdown-label">Eriksson ExtraBold</span>
+                    <span class="type-detail__dropdown-arrow"></span>
+                  </button>
+                  <ul class="type-detail__dropdown-list" role="listbox">
+                    <li><button data-style="eriksson-light">Eriksson Light</button></li>
+                    <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
+                    <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
+                    <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
+                    <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
+                  </ul>
+                </div>
+                <button class="type-detail__edit-btn">Edit sample</button>
+                <input type="range" min="1" max="100" value="50">
+                <div class="type-detail__align-group">
+                  <button class="type-detail__align-btn--left" aria-label="Align left">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--mid" aria-label="Align center">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="type-detail__align-btn--right" aria-label="Align right">
+                    <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
+                      <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
+                      <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="type-detail__random-text">
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Programmet måste alltid börja med rad noll — the listing simply won't stop otherwise.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">The fair was rather dull, meant more for serious office-computer users than hobbyists.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(3rem * var(--sample-scale, 1));">Spara programmet på band eller disk — save the program to tape or disk, the manual insists.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Jag beklagar att det kanske är lite magert innehåll den här gången, men det beror helt på tidsbrist — I'm sorry the content feels a little thin this time, but more will follow in the next issue, I promise.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">PD-bibliotek</p>
+              <p class="type-detail__sample-text" style="font-size: calc(5rem * var(--sample-scale, 1));">Datormässa i Stockholm</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Jan Swartling, Commodores pr-chef.</p>
+              <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">Ska Commodore 65 ta över efter 64:an?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ GLYPHS (built from Eriksson-Regular.woff2's actual cmap) ============ -->
+        <div class="type-detail__slide-glyphs" id="glyphs-slide">
+          <div class="type-detail__glyphs-weight">
+            <div class="type-detail__dropdown">
+              <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
+                <span class="type-detail__dropdown-label">Eriksson Regular</span>
+                <span class="type-detail__dropdown-arrow"></span>
+              </button>
+              <ul class="type-detail__dropdown-list" role="listbox">
+                <li><button data-style="eriksson-light">Eriksson Light</button></li>
+                <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
+                <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
+                <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
+                <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="type-detail__glyphs-preview" id="glyphs-preview">
+            <span class="type-detail__glyphs-preview-char"></span>
+          </div>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Uppercase</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">A</span>
+                <span class="type-detail__glyphs-code">U+0041</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">B</span>
+                <span class="type-detail__glyphs-code">U+0042</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">C</span>
+                <span class="type-detail__glyphs-code">U+0043</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">D</span>
+                <span class="type-detail__glyphs-code">U+0044</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">E</span>
+                <span class="type-detail__glyphs-code">U+0045</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">F</span>
+                <span class="type-detail__glyphs-code">U+0046</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">G</span>
+                <span class="type-detail__glyphs-code">U+0047</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">H</span>
+                <span class="type-detail__glyphs-code">U+0048</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">I</span>
+                <span class="type-detail__glyphs-code">U+0049</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">J</span>
+                <span class="type-detail__glyphs-code">U+004A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">K</span>
+                <span class="type-detail__glyphs-code">U+004B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">L</span>
+                <span class="type-detail__glyphs-code">U+004C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">M</span>
+                <span class="type-detail__glyphs-code">U+004D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">N</span>
+                <span class="type-detail__glyphs-code">U+004E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">O</span>
+                <span class="type-detail__glyphs-code">U+004F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">P</span>
+                <span class="type-detail__glyphs-code">U+0050</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Q</span>
+                <span class="type-detail__glyphs-code">U+0051</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">R</span>
+                <span class="type-detail__glyphs-code">U+0052</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">S</span>
+                <span class="type-detail__glyphs-code">U+0053</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">T</span>
+                <span class="type-detail__glyphs-code">U+0054</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">U</span>
+                <span class="type-detail__glyphs-code">U+0055</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">V</span>
+                <span class="type-detail__glyphs-code">U+0056</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">W</span>
+                <span class="type-detail__glyphs-code">U+0057</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">X</span>
+                <span class="type-detail__glyphs-code">U+0058</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Y</span>
+                <span class="type-detail__glyphs-code">U+0059</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Z</span>
+                <span class="type-detail__glyphs-code">U+005A</span>
               </div>
             </div>
           </div>
-          <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Every character in a monospace face claims the same fixed width, a constraint inherited from the typewriter and still useful wherever alignment matters more than economy of space — tables, timetables, code.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Fixed Width, Fixed Rhythm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(1.5rem * var(--sample-scale, 1));">Stockholm's timetables have run on grids like this one since long before screens did — a column of numbers, evenly spaced, is its own kind of quiet architecture.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">01 02 03 04 05 06 07 08 09 10</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Stockholm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">function midnight() {}</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Var god vänta</p>
-          </div>
-        </div>
 
-        <div class="type-detail__style-preview" id="eriksson-regular-preview" data-weight="400" data-font-style="normal">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Eriksson Regular</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="eriksson-light">Eriksson Light</button></li>
-                  <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
-                  <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
-                  <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
-                  <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
-                </ul>
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Lowercase</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">a</span>
+                <span class="type-detail__glyphs-code">U+0061</span>
               </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">b</span>
+                <span class="type-detail__glyphs-code">U+0062</span>
               </div>
-            </div>
-          </div>
-          <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Every character in a monospace face claims the same fixed width, a constraint inherited from the typewriter and still useful wherever alignment matters more than economy of space — tables, timetables, code.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Fixed Width, Fixed Rhythm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(1.5rem * var(--sample-scale, 1));">Stockholm's timetables have run on grids like this one since long before screens did — a column of numbers, evenly spaced, is its own kind of quiet architecture.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">01 02 03 04 05 06 07 08 09 10</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Stockholm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">function midnight() {}</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Var god vänta</p>
-          </div>
-        </div>
-
-        <div class="type-detail__style-preview" id="eriksson-medium-preview" data-weight="500" data-font-style="normal">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Eriksson Medium</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="eriksson-light">Eriksson Light</button></li>
-                  <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
-                  <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
-                  <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
-                  <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
-                </ul>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">c</span>
+                <span class="type-detail__glyphs-code">U+0063</span>
               </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">d</span>
+                <span class="type-detail__glyphs-code">U+0064</span>
               </div>
-            </div>
-          </div>
-          <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Every character in a monospace face claims the same fixed width, a constraint inherited from the typewriter and still useful wherever alignment matters more than economy of space — tables, timetables, code.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Fixed Width, Fixed Rhythm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(1.5rem * var(--sample-scale, 1));">Stockholm's timetables have run on grids like this one since long before screens did — a column of numbers, evenly spaced, is its own kind of quiet architecture.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">01 02 03 04 05 06 07 08 09 10</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Stockholm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">function midnight() {}</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Var god vänta</p>
-          </div>
-        </div>
-
-        <div class="type-detail__style-preview" id="eriksson-bold-preview" data-weight="700" data-font-style="normal">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Eriksson Bold</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="eriksson-light">Eriksson Light</button></li>
-                  <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
-                  <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
-                  <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
-                  <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
-                </ul>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">e</span>
+                <span class="type-detail__glyphs-code">U+0065</span>
               </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">f</span>
+                <span class="type-detail__glyphs-code">U+0066</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">g</span>
+                <span class="type-detail__glyphs-code">U+0067</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">h</span>
+                <span class="type-detail__glyphs-code">U+0068</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">i</span>
+                <span class="type-detail__glyphs-code">U+0069</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">j</span>
+                <span class="type-detail__glyphs-code">U+006A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">k</span>
+                <span class="type-detail__glyphs-code">U+006B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">l</span>
+                <span class="type-detail__glyphs-code">U+006C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">m</span>
+                <span class="type-detail__glyphs-code">U+006D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">n</span>
+                <span class="type-detail__glyphs-code">U+006E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">o</span>
+                <span class="type-detail__glyphs-code">U+006F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">p</span>
+                <span class="type-detail__glyphs-code">U+0070</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">q</span>
+                <span class="type-detail__glyphs-code">U+0071</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">r</span>
+                <span class="type-detail__glyphs-code">U+0072</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">s</span>
+                <span class="type-detail__glyphs-code">U+0073</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">t</span>
+                <span class="type-detail__glyphs-code">U+0074</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">u</span>
+                <span class="type-detail__glyphs-code">U+0075</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">v</span>
+                <span class="type-detail__glyphs-code">U+0076</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">w</span>
+                <span class="type-detail__glyphs-code">U+0077</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">x</span>
+                <span class="type-detail__glyphs-code">U+0078</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">y</span>
+                <span class="type-detail__glyphs-code">U+0079</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">z</span>
+                <span class="type-detail__glyphs-code">U+007A</span>
               </div>
             </div>
           </div>
-          <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Every character in a monospace face claims the same fixed width, a constraint inherited from the typewriter and still useful wherever alignment matters more than economy of space — tables, timetables, code.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Fixed Width, Fixed Rhythm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(1.5rem * var(--sample-scale, 1));">Stockholm's timetables have run on grids like this one since long before screens did — a column of numbers, evenly spaced, is its own kind of quiet architecture.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">01 02 03 04 05 06 07 08 09 10</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Stockholm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">function midnight() {}</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Var god vänta</p>
-          </div>
-        </div>
 
-        <div class="type-detail__style-preview" id="eriksson-extrabold-preview" data-weight="800" data-font-style="normal">
-          <div class="type-detail__parameter">
-            <div class="type-detail__controls">
-              <div class="type-detail__dropdown">
-                <button class="type-detail__dropdown-btn" aria-haspopup="listbox" aria-expanded="false">
-                  <span class="type-detail__dropdown-label">Eriksson ExtraBold</span>
-                  <span class="type-detail__dropdown-arrow"></span>
-                </button>
-                <ul class="type-detail__dropdown-list" role="listbox">
-                  <li><button data-style="eriksson-light">Eriksson Light</button></li>
-                  <li><button data-style="eriksson-regular">Eriksson Regular</button></li>
-                  <li><button data-style="eriksson-medium">Eriksson Medium</button></li>
-                  <li><button data-style="eriksson-bold">Eriksson Bold</button></li>
-                  <li><button data-style="eriksson-extrabold">Eriksson ExtraBold</button></li>
-                </ul>
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Numbers</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">0</span>
+                <span class="type-detail__glyphs-code">U+0030</span>
               </div>
-              <button class="type-detail__edit-btn">Edit sample</button>
-              <input type="range" min="1" max="100" value="50">
-              <div class="type-detail__align-group">
-                <button class="type-detail__align-btn--left" aria-label="Align left">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="1" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--mid" aria-label="Align center">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="5" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
-                <button class="type-detail__align-btn--right" aria-label="Align right">
-                  <svg class="type-detail__align-icon" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="1" y="0" width="23" height="2" fill="currentColor"/>
-                    <rect x="9" y="9" width="15" height="2" fill="currentColor"/>
-                    <rect x="1" y="18" width="23" height="2" fill="currentColor"/>
-                  </svg>
-                </button>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">1</span>
+                <span class="type-detail__glyphs-code">U+0031</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">2</span>
+                <span class="type-detail__glyphs-code">U+0032</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">3</span>
+                <span class="type-detail__glyphs-code">U+0033</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">4</span>
+                <span class="type-detail__glyphs-code">U+0034</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">5</span>
+                <span class="type-detail__glyphs-code">U+0035</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">6</span>
+                <span class="type-detail__glyphs-code">U+0036</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">7</span>
+                <span class="type-detail__glyphs-code">U+0037</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">8</span>
+                <span class="type-detail__glyphs-code">U+0038</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">9</span>
+                <span class="type-detail__glyphs-code">U+0039</span>
               </div>
             </div>
           </div>
-          <div class="type-detail__random-text">
-            <p class="type-detail__sample-text" style="font-size: calc(2rem * var(--sample-scale, 1));">Every character in a monospace face claims the same fixed width, a constraint inherited from the typewriter and still useful wherever alignment matters more than economy of space — tables, timetables, code.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(6rem * var(--sample-scale, 1));">Fixed Width, Fixed Rhythm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(1.5rem * var(--sample-scale, 1));">Stockholm's timetables have run on grids like this one since long before screens did — a column of numbers, evenly spaced, is its own kind of quiet architecture.</p>
-            <p class="type-detail__sample-text" style="font-size: calc(4rem * var(--sample-scale, 1));">01 02 03 04 05 06 07 08 09 10</p>
-            <p class="type-detail__sample-text" style="font-size: calc(7rem * var(--sample-scale, 1));">Stockholm</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">function midnight() {}</p>
-            <p class="type-detail__sample-text" style="font-size: calc(8rem * var(--sample-scale, 1));">Var god vänta</p>
+
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Uppercase Accents</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">À</span>
+                <span class="type-detail__glyphs-code">U+00C0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Á</span>
+                <span class="type-detail__glyphs-code">U+00C1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Â</span>
+                <span class="type-detail__glyphs-code">U+00C2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ã</span>
+                <span class="type-detail__glyphs-code">U+00C3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ä</span>
+                <span class="type-detail__glyphs-code">U+00C4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Å</span>
+                <span class="type-detail__glyphs-code">U+00C5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Æ</span>
+                <span class="type-detail__glyphs-code">U+00C6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ç</span>
+                <span class="type-detail__glyphs-code">U+00C7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">È</span>
+                <span class="type-detail__glyphs-code">U+00C8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">É</span>
+                <span class="type-detail__glyphs-code">U+00C9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ê</span>
+                <span class="type-detail__glyphs-code">U+00CA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ë</span>
+                <span class="type-detail__glyphs-code">U+00CB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ì</span>
+                <span class="type-detail__glyphs-code">U+00CC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Í</span>
+                <span class="type-detail__glyphs-code">U+00CD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Î</span>
+                <span class="type-detail__glyphs-code">U+00CE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ï</span>
+                <span class="type-detail__glyphs-code">U+00CF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ð</span>
+                <span class="type-detail__glyphs-code">U+00D0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ñ</span>
+                <span class="type-detail__glyphs-code">U+00D1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ò</span>
+                <span class="type-detail__glyphs-code">U+00D2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ó</span>
+                <span class="type-detail__glyphs-code">U+00D3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ô</span>
+                <span class="type-detail__glyphs-code">U+00D4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Õ</span>
+                <span class="type-detail__glyphs-code">U+00D5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ö</span>
+                <span class="type-detail__glyphs-code">U+00D6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ø</span>
+                <span class="type-detail__glyphs-code">U+00D8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ù</span>
+                <span class="type-detail__glyphs-code">U+00D9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ú</span>
+                <span class="type-detail__glyphs-code">U+00DA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Û</span>
+                <span class="type-detail__glyphs-code">U+00DB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ü</span>
+                <span class="type-detail__glyphs-code">U+00DC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ý</span>
+                <span class="type-detail__glyphs-code">U+00DD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Þ</span>
+                <span class="type-detail__glyphs-code">U+00DE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ā</span>
+                <span class="type-detail__glyphs-code">U+0100</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ă</span>
+                <span class="type-detail__glyphs-code">U+0102</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ą</span>
+                <span class="type-detail__glyphs-code">U+0104</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ć</span>
+                <span class="type-detail__glyphs-code">U+0106</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĉ</span>
+                <span class="type-detail__glyphs-code">U+0108</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ċ</span>
+                <span class="type-detail__glyphs-code">U+010A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Č</span>
+                <span class="type-detail__glyphs-code">U+010C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ď</span>
+                <span class="type-detail__glyphs-code">U+010E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Đ</span>
+                <span class="type-detail__glyphs-code">U+0110</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ē</span>
+                <span class="type-detail__glyphs-code">U+0112</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĕ</span>
+                <span class="type-detail__glyphs-code">U+0114</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ė</span>
+                <span class="type-detail__glyphs-code">U+0116</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ę</span>
+                <span class="type-detail__glyphs-code">U+0118</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ě</span>
+                <span class="type-detail__glyphs-code">U+011A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĝ</span>
+                <span class="type-detail__glyphs-code">U+011C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ğ</span>
+                <span class="type-detail__glyphs-code">U+011E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ġ</span>
+                <span class="type-detail__glyphs-code">U+0120</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ģ</span>
+                <span class="type-detail__glyphs-code">U+0122</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĥ</span>
+                <span class="type-detail__glyphs-code">U+0124</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ħ</span>
+                <span class="type-detail__glyphs-code">U+0126</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĩ</span>
+                <span class="type-detail__glyphs-code">U+0128</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ī</span>
+                <span class="type-detail__glyphs-code">U+012A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĭ</span>
+                <span class="type-detail__glyphs-code">U+012C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Į</span>
+                <span class="type-detail__glyphs-code">U+012E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">İ</span>
+                <span class="type-detail__glyphs-code">U+0130</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĵ</span>
+                <span class="type-detail__glyphs-code">U+0134</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ķ</span>
+                <span class="type-detail__glyphs-code">U+0136</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ĺ</span>
+                <span class="type-detail__glyphs-code">U+0139</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ļ</span>
+                <span class="type-detail__glyphs-code">U+013B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ľ</span>
+                <span class="type-detail__glyphs-code">U+013D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŀ</span>
+                <span class="type-detail__glyphs-code">U+013F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ł</span>
+                <span class="type-detail__glyphs-code">U+0141</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ń</span>
+                <span class="type-detail__glyphs-code">U+0143</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ņ</span>
+                <span class="type-detail__glyphs-code">U+0145</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ň</span>
+                <span class="type-detail__glyphs-code">U+0147</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŋ</span>
+                <span class="type-detail__glyphs-code">U+014A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ō</span>
+                <span class="type-detail__glyphs-code">U+014C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŏ</span>
+                <span class="type-detail__glyphs-code">U+014E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ő</span>
+                <span class="type-detail__glyphs-code">U+0150</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Œ</span>
+                <span class="type-detail__glyphs-code">U+0152</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŕ</span>
+                <span class="type-detail__glyphs-code">U+0154</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŗ</span>
+                <span class="type-detail__glyphs-code">U+0156</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ř</span>
+                <span class="type-detail__glyphs-code">U+0158</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ś</span>
+                <span class="type-detail__glyphs-code">U+015A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŝ</span>
+                <span class="type-detail__glyphs-code">U+015C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ş</span>
+                <span class="type-detail__glyphs-code">U+015E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Š</span>
+                <span class="type-detail__glyphs-code">U+0160</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ţ</span>
+                <span class="type-detail__glyphs-code">U+0162</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ť</span>
+                <span class="type-detail__glyphs-code">U+0164</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŧ</span>
+                <span class="type-detail__glyphs-code">U+0166</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ũ</span>
+                <span class="type-detail__glyphs-code">U+0168</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ū</span>
+                <span class="type-detail__glyphs-code">U+016A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŭ</span>
+                <span class="type-detail__glyphs-code">U+016C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ů</span>
+                <span class="type-detail__glyphs-code">U+016E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ű</span>
+                <span class="type-detail__glyphs-code">U+0170</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ų</span>
+                <span class="type-detail__glyphs-code">U+0172</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŵ</span>
+                <span class="type-detail__glyphs-code">U+0174</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ŷ</span>
+                <span class="type-detail__glyphs-code">U+0176</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ÿ</span>
+                <span class="type-detail__glyphs-code">U+0178</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ź</span>
+                <span class="type-detail__glyphs-code">U+0179</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ż</span>
+                <span class="type-detail__glyphs-code">U+017B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">Ž</span>
+                <span class="type-detail__glyphs-code">U+017D</span>
+              </div>
+            </div>
           </div>
-        </div>
 
-
-        <!-- ============ SLIDE 3: TYPE IN USE ============
-             TODO: no Eriksson specimen images yet — add them to
-             typefaces/img/Eriksson/ and list them here, same as
-             terra.html/espinosa.html. -->
-        <div class="type-detail__slide-image" id="image-slide" style="--img-slide-height: 120vh;">
-          <div class="type-detail__img-slider">
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Lowercase Accents</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ª</span>
+                <span class="type-detail__glyphs-code">U+00AA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">µ</span>
+                <span class="type-detail__glyphs-code">U+00B5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">º</span>
+                <span class="type-detail__glyphs-code">U+00BA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ß</span>
+                <span class="type-detail__glyphs-code">U+00DF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">à</span>
+                <span class="type-detail__glyphs-code">U+00E0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">á</span>
+                <span class="type-detail__glyphs-code">U+00E1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">â</span>
+                <span class="type-detail__glyphs-code">U+00E2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ã</span>
+                <span class="type-detail__glyphs-code">U+00E3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ä</span>
+                <span class="type-detail__glyphs-code">U+00E4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">å</span>
+                <span class="type-detail__glyphs-code">U+00E5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">æ</span>
+                <span class="type-detail__glyphs-code">U+00E6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ç</span>
+                <span class="type-detail__glyphs-code">U+00E7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">è</span>
+                <span class="type-detail__glyphs-code">U+00E8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">é</span>
+                <span class="type-detail__glyphs-code">U+00E9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ê</span>
+                <span class="type-detail__glyphs-code">U+00EA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ë</span>
+                <span class="type-detail__glyphs-code">U+00EB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ì</span>
+                <span class="type-detail__glyphs-code">U+00EC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">í</span>
+                <span class="type-detail__glyphs-code">U+00ED</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">î</span>
+                <span class="type-detail__glyphs-code">U+00EE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ï</span>
+                <span class="type-detail__glyphs-code">U+00EF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ð</span>
+                <span class="type-detail__glyphs-code">U+00F0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ñ</span>
+                <span class="type-detail__glyphs-code">U+00F1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ò</span>
+                <span class="type-detail__glyphs-code">U+00F2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ó</span>
+                <span class="type-detail__glyphs-code">U+00F3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ô</span>
+                <span class="type-detail__glyphs-code">U+00F4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">õ</span>
+                <span class="type-detail__glyphs-code">U+00F5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ö</span>
+                <span class="type-detail__glyphs-code">U+00F6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ø</span>
+                <span class="type-detail__glyphs-code">U+00F8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ù</span>
+                <span class="type-detail__glyphs-code">U+00F9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ú</span>
+                <span class="type-detail__glyphs-code">U+00FA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">û</span>
+                <span class="type-detail__glyphs-code">U+00FB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ü</span>
+                <span class="type-detail__glyphs-code">U+00FC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ý</span>
+                <span class="type-detail__glyphs-code">U+00FD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">þ</span>
+                <span class="type-detail__glyphs-code">U+00FE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ÿ</span>
+                <span class="type-detail__glyphs-code">U+00FF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ā</span>
+                <span class="type-detail__glyphs-code">U+0101</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ă</span>
+                <span class="type-detail__glyphs-code">U+0103</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ą</span>
+                <span class="type-detail__glyphs-code">U+0105</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ć</span>
+                <span class="type-detail__glyphs-code">U+0107</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĉ</span>
+                <span class="type-detail__glyphs-code">U+0109</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ċ</span>
+                <span class="type-detail__glyphs-code">U+010B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">č</span>
+                <span class="type-detail__glyphs-code">U+010D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ď</span>
+                <span class="type-detail__glyphs-code">U+010F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">đ</span>
+                <span class="type-detail__glyphs-code">U+0111</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ē</span>
+                <span class="type-detail__glyphs-code">U+0113</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĕ</span>
+                <span class="type-detail__glyphs-code">U+0115</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ė</span>
+                <span class="type-detail__glyphs-code">U+0117</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ę</span>
+                <span class="type-detail__glyphs-code">U+0119</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ě</span>
+                <span class="type-detail__glyphs-code">U+011B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĝ</span>
+                <span class="type-detail__glyphs-code">U+011D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ğ</span>
+                <span class="type-detail__glyphs-code">U+011F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ġ</span>
+                <span class="type-detail__glyphs-code">U+0121</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ģ</span>
+                <span class="type-detail__glyphs-code">U+0123</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĥ</span>
+                <span class="type-detail__glyphs-code">U+0125</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ħ</span>
+                <span class="type-detail__glyphs-code">U+0127</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĩ</span>
+                <span class="type-detail__glyphs-code">U+0129</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ī</span>
+                <span class="type-detail__glyphs-code">U+012B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĭ</span>
+                <span class="type-detail__glyphs-code">U+012D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">į</span>
+                <span class="type-detail__glyphs-code">U+012F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ı</span>
+                <span class="type-detail__glyphs-code">U+0131</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĵ</span>
+                <span class="type-detail__glyphs-code">U+0135</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ķ</span>
+                <span class="type-detail__glyphs-code">U+0137</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĸ</span>
+                <span class="type-detail__glyphs-code">U+0138</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ĺ</span>
+                <span class="type-detail__glyphs-code">U+013A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ļ</span>
+                <span class="type-detail__glyphs-code">U+013C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ľ</span>
+                <span class="type-detail__glyphs-code">U+013E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŀ</span>
+                <span class="type-detail__glyphs-code">U+0140</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ł</span>
+                <span class="type-detail__glyphs-code">U+0142</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ń</span>
+                <span class="type-detail__glyphs-code">U+0144</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ņ</span>
+                <span class="type-detail__glyphs-code">U+0146</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ň</span>
+                <span class="type-detail__glyphs-code">U+0148</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŉ</span>
+                <span class="type-detail__glyphs-code">U+0149</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŋ</span>
+                <span class="type-detail__glyphs-code">U+014B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ō</span>
+                <span class="type-detail__glyphs-code">U+014D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŏ</span>
+                <span class="type-detail__glyphs-code">U+014F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ő</span>
+                <span class="type-detail__glyphs-code">U+0151</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">œ</span>
+                <span class="type-detail__glyphs-code">U+0153</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŕ</span>
+                <span class="type-detail__glyphs-code">U+0155</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŗ</span>
+                <span class="type-detail__glyphs-code">U+0157</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ř</span>
+                <span class="type-detail__glyphs-code">U+0159</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ś</span>
+                <span class="type-detail__glyphs-code">U+015B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŝ</span>
+                <span class="type-detail__glyphs-code">U+015D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ş</span>
+                <span class="type-detail__glyphs-code">U+015F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">š</span>
+                <span class="type-detail__glyphs-code">U+0161</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ţ</span>
+                <span class="type-detail__glyphs-code">U+0163</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ť</span>
+                <span class="type-detail__glyphs-code">U+0165</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŧ</span>
+                <span class="type-detail__glyphs-code">U+0167</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ũ</span>
+                <span class="type-detail__glyphs-code">U+0169</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ū</span>
+                <span class="type-detail__glyphs-code">U+016B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŭ</span>
+                <span class="type-detail__glyphs-code">U+016D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ů</span>
+                <span class="type-detail__glyphs-code">U+016F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ű</span>
+                <span class="type-detail__glyphs-code">U+0171</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ų</span>
+                <span class="type-detail__glyphs-code">U+0173</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŵ</span>
+                <span class="type-detail__glyphs-code">U+0175</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ŷ</span>
+                <span class="type-detail__glyphs-code">U+0177</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ź</span>
+                <span class="type-detail__glyphs-code">U+017A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ż</span>
+                <span class="type-detail__glyphs-code">U+017C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ž</span>
+                <span class="type-detail__glyphs-code">U+017E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ſ</span>
+                <span class="type-detail__glyphs-code">U+017F</span>
+              </div>
+            </div>
           </div>
-          <div class="type-detail__img-slider-dots"></div>
 
-        </div>
-
-        <!-- ============ SLIDE 4: INFORMATION ============ -->
-        <div class="type-detail__slide-info" id="information">
-          <div class="type-detail__info-fulltext">
-            <p>Eriksson is a digital revival of the typewriter face used in PD-4, a Swedish Commodore 64 fanzine typed in 1989 on a Brother AX-15. Named after its editor, Ulf Eriksson, it was digitized from scanned pages and keeps the character of daisy wheel printing: the even texture of physical impact, subtle shifts in ink density, and the steady weight of typewriter letterforms. The original existed in a single weight, and Eriksson expands it into Light, Regular, and Bold. The Regular stays close to the source, while Light and Bold open it up to editorial layouts, branding, and interfaces. The family comes in two versions. The monospaced version keeps the uniform width of the typewriter and suits code, technical documentation, and tabular settings. The optically adjusted version refines the spacing for running text and display, balancing historical character with typographic refinement.</p>
-          </div>
-          <div class="type-detail__info-subtext">
-            <p id="info-styles-count">1 Family, 5 Styles</p>
-            <p id="info-glyph-count">348 Glyphs</p>
-            <p id="info-lang-toggle">93 Languages</p>
-            <p id="info-designer">Designed by Chae Ahn</p>
+          <div class="type-detail__glyphs-group">
+            <h3 class="type-detail__glyphs-heading">Punctuation & Symbols</h3>
+            <div class="type-detail__glyphs-grid">
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">!</span>
+                <span class="type-detail__glyphs-code">U+0021</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">"</span>
+                <span class="type-detail__glyphs-code">U+0022</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">#</span>
+                <span class="type-detail__glyphs-code">U+0023</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">$</span>
+                <span class="type-detail__glyphs-code">U+0024</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">%</span>
+                <span class="type-detail__glyphs-code">U+0025</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">&amp;</span>
+                <span class="type-detail__glyphs-code">U+0026</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">'</span>
+                <span class="type-detail__glyphs-code">U+0027</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">(</span>
+                <span class="type-detail__glyphs-code">U+0028</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">)</span>
+                <span class="type-detail__glyphs-code">U+0029</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">*</span>
+                <span class="type-detail__glyphs-code">U+002A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">+</span>
+                <span class="type-detail__glyphs-code">U+002B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">,</span>
+                <span class="type-detail__glyphs-code">U+002C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">-</span>
+                <span class="type-detail__glyphs-code">U+002D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">.</span>
+                <span class="type-detail__glyphs-code">U+002E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">/</span>
+                <span class="type-detail__glyphs-code">U+002F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">:</span>
+                <span class="type-detail__glyphs-code">U+003A</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">;</span>
+                <span class="type-detail__glyphs-code">U+003B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">&lt;</span>
+                <span class="type-detail__glyphs-code">U+003C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">=</span>
+                <span class="type-detail__glyphs-code">U+003D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">&gt;</span>
+                <span class="type-detail__glyphs-code">U+003E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">?</span>
+                <span class="type-detail__glyphs-code">U+003F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">@</span>
+                <span class="type-detail__glyphs-code">U+0040</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">[</span>
+                <span class="type-detail__glyphs-code">U+005B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">\</span>
+                <span class="type-detail__glyphs-code">U+005C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">]</span>
+                <span class="type-detail__glyphs-code">U+005D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">^</span>
+                <span class="type-detail__glyphs-code">U+005E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">_</span>
+                <span class="type-detail__glyphs-code">U+005F</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">`</span>
+                <span class="type-detail__glyphs-code">U+0060</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">{</span>
+                <span class="type-detail__glyphs-code">U+007B</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">|</span>
+                <span class="type-detail__glyphs-code">U+007C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">}</span>
+                <span class="type-detail__glyphs-code">U+007D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">~</span>
+                <span class="type-detail__glyphs-code">U+007E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¡</span>
+                <span class="type-detail__glyphs-code">U+00A1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¢</span>
+                <span class="type-detail__glyphs-code">U+00A2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">£</span>
+                <span class="type-detail__glyphs-code">U+00A3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¤</span>
+                <span class="type-detail__glyphs-code">U+00A4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¥</span>
+                <span class="type-detail__glyphs-code">U+00A5</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¦</span>
+                <span class="type-detail__glyphs-code">U+00A6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">§</span>
+                <span class="type-detail__glyphs-code">U+00A7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¨</span>
+                <span class="type-detail__glyphs-code">U+00A8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">©</span>
+                <span class="type-detail__glyphs-code">U+00A9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">«</span>
+                <span class="type-detail__glyphs-code">U+00AB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¬</span>
+                <span class="type-detail__glyphs-code">U+00AC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">®</span>
+                <span class="type-detail__glyphs-code">U+00AE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¯</span>
+                <span class="type-detail__glyphs-code">U+00AF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">°</span>
+                <span class="type-detail__glyphs-code">U+00B0</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">±</span>
+                <span class="type-detail__glyphs-code">U+00B1</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">²</span>
+                <span class="type-detail__glyphs-code">U+00B2</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">³</span>
+                <span class="type-detail__glyphs-code">U+00B3</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">´</span>
+                <span class="type-detail__glyphs-code">U+00B4</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¶</span>
+                <span class="type-detail__glyphs-code">U+00B6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">·</span>
+                <span class="type-detail__glyphs-code">U+00B7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¸</span>
+                <span class="type-detail__glyphs-code">U+00B8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¹</span>
+                <span class="type-detail__glyphs-code">U+00B9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">»</span>
+                <span class="type-detail__glyphs-code">U+00BB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¼</span>
+                <span class="type-detail__glyphs-code">U+00BC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">½</span>
+                <span class="type-detail__glyphs-code">U+00BD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¾</span>
+                <span class="type-detail__glyphs-code">U+00BE</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">¿</span>
+                <span class="type-detail__glyphs-code">U+00BF</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">×</span>
+                <span class="type-detail__glyphs-code">U+00D7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">÷</span>
+                <span class="type-detail__glyphs-code">U+00F7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ˆ</span>
+                <span class="type-detail__glyphs-code">U+02C6</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">ˇ</span>
+                <span class="type-detail__glyphs-code">U+02C7</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">˘</span>
+                <span class="type-detail__glyphs-code">U+02D8</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">˙</span>
+                <span class="type-detail__glyphs-code">U+02D9</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">˚</span>
+                <span class="type-detail__glyphs-code">U+02DA</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">˛</span>
+                <span class="type-detail__glyphs-code">U+02DB</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">˜</span>
+                <span class="type-detail__glyphs-code">U+02DC</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">˝</span>
+                <span class="type-detail__glyphs-code">U+02DD</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">–</span>
+                <span class="type-detail__glyphs-code">U+2013</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">—</span>
+                <span class="type-detail__glyphs-code">U+2014</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">‘</span>
+                <span class="type-detail__glyphs-code">U+2018</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">’</span>
+                <span class="type-detail__glyphs-code">U+2019</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">“</span>
+                <span class="type-detail__glyphs-code">U+201C</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">”</span>
+                <span class="type-detail__glyphs-code">U+201D</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">„</span>
+                <span class="type-detail__glyphs-code">U+201E</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">…</span>
+                <span class="type-detail__glyphs-code">U+2026</span>
+              </div>
+              <div class="type-detail__glyphs-cell">
+                <span class="type-detail__glyphs-char">⁴</span>
+                <span class="type-detail__glyphs-code">U+2074</span>
+              </div>
+            </div>
           </div>
         </div>
 
