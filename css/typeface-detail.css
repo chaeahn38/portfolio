@@ -699,6 +699,16 @@ button:hover {
     display: none;
   }
 
+  /* Scroll-to-top is the only fixed-position control still visible on
+     mobile — bigger touch target, and pulled in from the screen edge so
+     it's not glued to the hardest-to-reach strip of the viewport. */
+  .type-detail__scroll-top {
+    left: 1.5rem;
+  }
+  .type-detail__scroll-top img {
+    width: 1.2rem;
+  }
+
   .type-detail__dropdown-arrow,
   .type-detail__dropdown-list,
   .type-detail__dropdown-list.open,
@@ -706,6 +716,39 @@ button:hover {
   .type-detail__align-group,
   .type-detail__controls input[type="range"]:not(.wght-axis) {
     display: none;
+  }
+
+  /* Glyphs table: the weight/style picker doesn't fit mobile width, and the
+     hover preview (designed for a mouse hover) should read as large as
+     possible on a small screen. */
+  .type-detail__glyphs-weight {
+    display: none;
+  }
+  .type-detail__glyphs-preview-char {
+    font-size: min(120vw, 120vh);
+  }
+
+  /* Styles list: these three typefaces have long per-style names ("Sinfonie
+     Subheading Display", "Espinosa Italic", "Eriksson ExtraBold") that wrap
+     to two lines at the normal mobile sample size — shrink just these so
+     every style stays on one line. */
+  #espinosa-regular,
+  #espinosa-regular-italic {
+    font-size: 2.5rem !important;
+  }
+  #sinfonie-title,
+  #sinfonie-head,
+  #sinfonie-subhead,
+  #sinfonie-body,
+  #sinfonie-caption {
+    font-size: 1.5rem !important;
+  }
+  #eriksson-light,
+  #eriksson-regular,
+  #eriksson-medium,
+  #eriksson-bold,
+  #eriksson-extrabold {
+    font-size: 2rem !important;
   }
 
   .type-detail__slide-image {
@@ -718,7 +761,10 @@ button:hover {
     scroll-snap-type: x mandatory;
   }
   .type-detail__img-slider img {
-    width: 100vw;
+    /* 100% of the slider's own width, not 100vw — when the page has a
+       reserved scrollbar gutter, 100vw overshoots the slider's real width
+       and the image's right edge lands past the visible viewport. */
+    width: 100%;
     height: auto;
     scroll-snap-align: start;
     scroll-snap-stop: always;

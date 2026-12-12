@@ -533,3 +533,12 @@ svg#canvas {
   height: 100vh;
   width: auto;
 }
+
+@media (max-width: 768px) {
+  /* A phone screen is narrow, not short — sizing off height would run the
+     glyph past the screen's width. Size off width instead. */
+  #idle-overlay__letter {
+    height: auto;
+    width: 100vw;
+  }
+}
