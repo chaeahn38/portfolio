@@ -581,13 +581,41 @@ function generateRandomTargets() {
   );
 }
 
-function startMobileAnimation() {
+// Desktop first load: start the glyph's anchors scattered, then let every
+// oncurve point spring back home exactly as it would after a mouse drag is
+// released — same addSpringBack/runMultiSpring machinery, same speed,
+// just kicked off automatically instead of by a mouseup.
+function settleHomeFromScatter() {
+  paths = generateRandomTargets();
+  render();
+
+  for (let pathIdx = 0; pathIdx < paths.length; pathIdx++) {
+    for (let pointIdx = 0; pointIdx < paths[pathIdx].length; pointIdx++) {
+      if (paths[pathIdx][pointIdx].type === "oncurve") {
+        addSpringBack(pathIdx, pointIdx);
+      }
+    }
+  }
+}
+
+function startMobileAnimation(startScattered = false) {
   if (mobileAnimRAF) cancelAnimationFrame(mobileAnimRAF);
 
-  paths = JSON.parse(JSON.stringify(homePaths));
+  let animState;
+  let targets;
 
-  let animState = "to-random";
-  let targets = generateRandomTargets();
+  if (startScattered) {
+    // First load only: begin already scattered and settle home first,
+    // rather than drifting away from home as every later cycle does.
+    paths = generateRandomTargets();
+    animState = "to-home";
+    targets = JSON.parse(JSON.stringify(homePaths));
+  } else {
+    paths = JSON.parse(JSON.stringify(homePaths));
+    animState = "to-random";
+    targets = generateRandomTargets();
+  }
+
   let vels = paths.map((path) => path.map(() => ({ x: 0, y: 0 })));
 
   const stiffness = 0.5;
@@ -635,12 +663,13 @@ function startMobileAnimation() {
   mobileAnimRAF = requestAnimationFrame(tick);
 }
 
-// Initial render
+// Initial render: on first visit the glyph's anchors start scattered and
+// spring into place, rather than appearing already home.
 if (svg) {
   if (window.innerWidth <= 768) {
-    startMobileAnimation();
+    startMobileAnimation(true);
   } else {
-    render();
+    settleHomeFromScatter();
   }
 }
 
@@ -819,3 +848,80 @@ document.addEventListener("click", (e) => {
   }
   renderGraphicsPreview();
 });
+
+// Idle easter egg (every page except the homepage hero): after 3 minutes
+// with no click/scroll/keyboard/pointer activity, tint the screen red,
+// green, or blue, fading in from 0% to 95% opacity over a random 1-10s,
+// and drop a giant lowercase "a" — in a random one of the 6 typefaces —
+// centered on top in plain white.
+//
+// The "a" is one of 6 pre-extracted SVGs (asset/idle-a/<name>.svg, built
+// from each font's real glyph outline via fontTools — see git history for
+// the extraction script), not a live text node measured at runtime: every
+// typeface's "a" sits differently within its own em box, and a previous
+// getBBox()-based approach meant to compensate for that was fighting
+// display:none timing. A plain <img> sized by CSS (height: 100vh) has
+// none of that — each file's viewBox is already cropped tight to its own
+// glyph ink, so a flat CSS height means every one fills the same height
+// with no measurement step at all.
+if (!document.body.classList.contains("home")) {
+  const IDLE_MS_DESKTOP = 2 * 60 * 1000;
+  const IDLE_MS_MOBILE = 30 * 1000;
+  const IDLE_NAMES = ["terra", "actosk", "espinosa", "marelle", "eriksson", "sinfonie"];
+  let idleTimer = null;
+  let idleOverlay = null;
+  let idleLetterImg = null;
+
+  function showIdleOverlay() {
+    if (!idleOverlay) {
+      idleOverlay = document.createElement("div");
+      idleOverlay.id = "idle-overlay";
+      idleLetterImg = document.createElement("img");
+      idleLetterImg.id = "idle-overlay__letter";
+      idleLetterImg.alt = "";
+      idleOverlay.appendChild(idleLetterImg);
+      document.body.appendChild(idleOverlay);
+    }
+
+    const channel = Math.floor(Math.random() * 3); // 0 red, 1 green, 2 blue
+    const rgb = [0, 0, 0];
+    rgb[channel] = 255;
+    const fadeInSeconds = 1 + Math.random() * 9; // 1-10s
+    const name = IDLE_NAMES[Math.floor(Math.random() * IDLE_NAMES.length)];
+
+    idleLetterImg.src = `/asset/idle-a/${name}.svg`;
+
+    idleOverlay.style.background = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+    idleOverlay.style.transitionDuration = "0s";
+    idleOverlay.style.opacity = "0";
+    idleOverlay.classList.add("active");
+
+    // Force the 0s/opacity:0 state to commit before switching to the real
+    // fade duration — otherwise the opacity:0.95 below would just replace
+    // it with no transition to animate through.
+    void idleOverlay.offsetWidth;
+
+    idleOverlay.style.transitionDuration = `${fadeInSeconds}s`;
+    idleOverlay.style.opacity = "0.95";
+  }
+
+  function hideIdleOverlay() {
+    if (!idleOverlay) return;
+    idleOverlay.style.transitionDuration = "0s";
+    idleOverlay.style.opacity = "0";
+    idleOverlay.classList.remove("active");
+  }
+
+  function resetIdleTimer() {
+    hideIdleOverlay();
+    clearTimeout(idleTimer);
+    const idleMs = window.innerWidth <= 768 ? IDLE_MS_MOBILE : IDLE_MS_DESKTOP;
+    idleTimer = setTimeout(showIdleOverlay, idleMs);
+  }
+
+  ["click", "scroll", "mousemove", "keydown", "touchstart", "wheel"].forEach((evt) => {
+    document.addEventListener(evt, resetIdleTimer, { passive: true });
+  });
+
+  resetIdleTimer();
+}

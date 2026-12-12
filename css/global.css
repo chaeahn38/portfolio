@@ -506,3 +506,30 @@ svg#canvas {
     max-width: 100vw;
   }
 }
+
+/* ==========================================================================
+   Idle Easter Egg (every page except the homepage hero — see script.js)
+   ========================================================================== */
+#idle-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity linear;
+}
+
+#idle-overlay.active {
+  display: flex;
+}
+
+#idle-overlay__letter {
+  /* Each asset/idle-a/*.svg's viewBox is already cropped tight to that
+     font's "a" ink, white baked in — a flat height here is all the sizing
+     any of them needs. */
+  height: 100vh;
+  width: auto;
+}
