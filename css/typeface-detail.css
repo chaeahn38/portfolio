@@ -699,14 +699,8 @@ button:hover {
     display: none;
   }
 
-  /* Scroll-to-top is the only fixed-position control still visible on
-     mobile — bigger touch target, and pulled in from the screen edge so
-     it's not glued to the hardest-to-reach strip of the viewport. */
   .type-detail__scroll-top {
-    left: 1.5rem;
-  }
-  .type-detail__scroll-top img {
-    width: 1.2rem;
+    display: none;
   }
 
   .type-detail__dropdown-arrow,
