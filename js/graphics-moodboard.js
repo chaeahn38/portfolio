@@ -1,4 +1,4 @@
-// Graphics page moodboard: picks 10 random images from asset/graphics-moodboard/,
+// Graphics page moodboard: picks COUNT random images from asset/graphics-moodboard/,
 // sizes each randomly (some big, some small) while keeping its own aspect
 // ratio, and scatters them at random non-overlapping positions inside
 // .graphics-moodboard — same rejection-sampling approach as
@@ -16,7 +16,6 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-8.jpg", w: 1600, h: 1254 },
   { file: "graphic-9.jpg", w: 1131, h: 1600 },
   { file: "graphic-13.jpg", w: 1068, h: 1600 },
-  { file: "graphic-15.jpg", w: 1600, h: 1254 },
   { file: "graphic-16.jpg", w: 1600, h: 861 },
   { file: "graphic-17.jpg", w: 1600, h: 1100 },
   { file: "graphic-20.jpg", w: 1600, h: 1001 },
@@ -26,10 +25,8 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-26.jpg", w: 1600, h: 1339 },
   { file: "graphic-27.jpg", w: 1600, h: 1219 },
   { file: "graphic-28.jpg", w: 1600, h: 1224 },
-  { file: "graphic-30.jpg", w: 1600, h: 1130 },
   { file: "graphic-33.jpg", w: 1049, h: 1600 },
   { file: "graphic-36.jpg", w: 1200, h: 1600 },
-  { file: "graphic-38.jpg", w: 1600, h: 1066 },
   { file: "graphic-39.jpg", w: 1119, h: 1600 },
   { file: "graphic-40.jpg", w: 607, h: 1600 },
   { file: "graphic-41.jpg", w: 1160, h: 1600 },
@@ -39,15 +36,11 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-46.jpg", w: 1150, h: 1600 },
   { file: "graphic-47.jpg", w: 1117, h: 1600 },
   { file: "graphic-49.jpg", w: 1171, h: 1600 },
-  { file: "graphic-50.jpg", w: 1135, h: 1600 },
   { file: "graphic-53.jpg", w: 1600, h: 1061 },
-  { file: "graphic-55.jpg", w: 1280, h: 1600 },
   { file: "graphic-56.jpg", w: 1600, h: 1063 },
   { file: "graphic-57.jpg", w: 988, h: 1600 },
   { file: "graphic-58.jpg", w: 1600, h: 1039 },
-  { file: "graphic-59.jpg", w: 1600, h: 1218 },
   { file: "graphic-61.jpg", w: 1131, h: 1600 },
-  { file: "graphic-63.jpg", w: 1600, h: 1088 },
   { file: "graphic-67.jpg", w: 1600, h: 1089 },
   { file: "graphic-68.jpg", w: 1600, h: 1096 },
   { file: "graphic-69.jpg", w: 1280, h: 1600 },
@@ -66,6 +59,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const COUNT = 20;
   const MIN_WIDTH = 120;
   const MAX_WIDTH = 420;
+  // These stay small whenever they're picked, rather than sometimes
+  // blowing up to MAX_WIDTH like everything else.
+  const SMALL_MAX_WIDTH = 200;
+  const SMALL_FILES = new Set(["graphic-40.jpg", "graphic-41.jpg", "graphic-42.jpg"]);
   const GAP = 20;
   const MAX_ATTEMPTS = 300;
   const GROWTH_FACTOR = 1.25;
@@ -80,7 +77,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const items = picks.map((pick) => {
-    const width = MIN_WIDTH + Math.random() * (MAX_WIDTH - MIN_WIDTH);
+    const maxWidth = SMALL_FILES.has(pick.file) ? SMALL_MAX_WIDTH : MAX_WIDTH;
+    const width = MIN_WIDTH + Math.random() * (maxWidth - MIN_WIDTH);
     const height = width * (pick.h / pick.w);
     const img = document.createElement("img");
     img.className = "graphics-moodboard__img";
