@@ -465,4 +465,40 @@ if (glyphsPreview) {
       glyphsPreview.classList.remove("active");
     });
   });
+
+  // Mobile has no hover, so the Glyphs slide would otherwise never show the
+  // big preview at all: while the slide scrolls through view, cycle the same
+  // preview through 10 randomly-picked glyphs (picked once, shown in scroll
+  // order), mapped to how far the slide has scrolled. A tap still overrides
+  // it via the mouseenter handler above, which a touch tap also fires.
+  const glyphsSlide = document.getElementById("glyphs-slide");
+  if (glyphsSlide && slidesContainer && window.innerWidth <= 850) {
+    const allChars = Array.from(document.querySelectorAll(".type-detail__glyphs-char")).map(
+      (el) => el.textContent,
+    );
+    const showcase = [...allChars].sort(() => Math.random() - 0.5).slice(0, 10);
+
+    if (showcase.length) {
+      const updateShowcase = () => {
+        const containerRect = slidesContainer.getBoundingClientRect();
+        const slideRect = glyphsSlide.getBoundingClientRect();
+        const top = slideRect.top - containerRect.top;
+        const bottom = slideRect.bottom - containerRect.top;
+
+        if (bottom <= 0 || top >= containerRect.height) {
+          glyphsPreview.classList.remove("active");
+          return;
+        }
+
+        const scrollRange = Math.max(slideRect.height - containerRect.height, 1);
+        const progress = Math.min(Math.max(-top / scrollRange, 0), 1);
+        const index = Math.min(Math.floor(progress * showcase.length), showcase.length - 1);
+        previewChar.textContent = showcase[index];
+        glyphsPreview.classList.add("active");
+      };
+
+      slidesContainer.addEventListener("scroll", updateShowcase, { passive: true });
+      updateShowcase();
+    }
+  }
 }

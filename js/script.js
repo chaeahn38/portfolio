@@ -751,8 +751,9 @@ document.addEventListener("mouseout", (e) => {
   }
 }
 
-// Idle easter egg (every page except the homepage hero): after 3 minutes
-// with no click/scroll/keyboard/pointer activity, tint the screen red,
+// Idle easter egg (every page except the homepage hero): after 1 minute on
+// desktop (10s on mobile) with no click/scroll/keyboard/pointer activity,
+// tint the screen red,
 // green, or blue, fading in from 0% to 95% opacity over a random 1-10s,
 // and drop a giant lowercase "a" — in a random one of the 6 typefaces —
 // centered on top in plain white.
@@ -767,8 +768,8 @@ document.addEventListener("mouseout", (e) => {
 // glyph ink, so a flat CSS height means every one fills the same height
 // with no measurement step at all.
 if (!document.body.classList.contains("home")) {
-  const IDLE_MS_DESKTOP = 2 * 60 * 1000;
-  const IDLE_MS_MOBILE = 30 * 1000;
+  const IDLE_MS_DESKTOP = 60 * 1000;
+  const IDLE_MS_MOBILE = 10 * 1000;
   const IDLE_NAMES = ["terra", "actosk", "espinosa", "marelle", "eriksson", "sinfonie"];
   let idleTimer = null;
   let idleOverlay = null;
