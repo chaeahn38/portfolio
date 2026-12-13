@@ -181,7 +181,8 @@ svg#canvas {
 }
 
 .hero__glyph-fill {
-  fill: var(--fg);
+  /* fill is set per-element in js/script.js (random per page load) — a CSS
+     fill here would win over that inline attribute and override it. */
   fill-rule: evenodd;
 }
 
@@ -195,7 +196,7 @@ svg#canvas {
 /* on-curve point (square) */
 
 .hero__point--oncurve {
-  fill: var(--tertiary-grey);
+  fill: transparent;
   stroke: var(--secondary-grey);
   stroke-width: 1;
   cursor: move;
@@ -218,11 +219,6 @@ svg#canvas {
 .hero__point--offcurve:hover {
   fill: var(--tertiary-grey);
   stroke: var(--secondary-grey);
-}
-
-.hero__point--selected {
-  fill: var(--primary-red) !important;
-  stroke: var(--fg) !important;
 }
 
 /* ==========================================================================
