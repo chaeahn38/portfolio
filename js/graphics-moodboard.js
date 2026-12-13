@@ -55,6 +55,8 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-72.jpg", w: 1280, h: 1600 },
   { file: "graphic-74.jpg", w: 1600, h: 1131 },
   { file: "graphic-75.jpg", w: 1600, h: 1131 },
+  { file: "graphic-76.jpg", w: 1118, h: 1600 },
+  { file: "graphic-77.jpg", w: 1118, h: 1600 },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
