@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("graphics-moodboard");
   if (!container) return;
 
-  const COUNT = 10;
+  const COUNT = 20;
   const MIN_WIDTH = 120;
   const MAX_WIDTH = 420;
   const GAP = 20;
