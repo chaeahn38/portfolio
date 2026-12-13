@@ -2,12 +2,15 @@
    Page Layout & List
    ========================================================================== */
 
+/* Position is assigned per-card by js/typefaces-scatter.js (random,
+   non-overlapping, re-rolled on every page load) — this is just the
+   positioning context + a tall-enough starting canvas before JS measures
+   the cards and grows it to whatever height actually fits them. */
 .type-grid {
-  width: 80%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  padding-bottom: 12rem;
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+  padding-bottom: 6rem;
 }
 
 /* ==========================================================================
@@ -15,9 +18,14 @@
    ========================================================================== */
 
 .type-grid__card {
+  position: absolute;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  /* Hidden until js/typefaces-scatter.js sets left/top — otherwise every
+     card would flash at a stacked top-left position first. */
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 /* .type-grid__card is itself the <a> — override global.css's a:hover color
@@ -28,11 +36,7 @@
 }
 
 .type-grid__name {
-  /* Border/background live here, not on .type-grid__card, so the box only
-     wraps the specimen name — same pattern as .projects__preview's border
-     in css/projects.css, where the caption text below sits outside the
-     bordered image. .type-grid__meta sits below, outside this box.
-     .type-grid__name's font-size varies a lot per typeface (clamp up to
+  /* .type-grid__name's font-size varies a lot per typeface (clamp up to
      6rem for Score) — a fixed height + center alignment keeps every card's
      name box the same size instead of each one growing to fit its own
      name. */
@@ -47,8 +51,6 @@
   margin: 0;
   padding: 0.5rem;
   white-space: nowrap;
-  border: 1px solid black;
-  background: #fff;
 }
 
 .type-grid__name span {
@@ -57,8 +59,8 @@
      its line box, so centering them all the same way can look off by eye.
      Set --name-shift: <length> (e.g. "0.3rem" or "-0.2rem") in the card's
      inline style to correct just that one typeface. Lives on the text
-     itself, not .type-grid__name, so the nudge never moves the border box
-     out of line with its neighbors' — only the glyph shifts inside it. */
+     itself, not .type-grid__name, so the nudge only shifts the glyph and
+     never moves the fixed-height box it sits in. */
   transform: translateY(var(--name-shift, 0px));
 }
 
@@ -68,24 +70,14 @@
   font-weight: 300;
   font-size: 0.63rem;
   margin: 0;
+  margin-left: 0.5rem;
 }
 
 /* ==========================================================================
    Responsive
    ========================================================================== */
 
-@media (max-width: 1024px) {
-  .type-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 768px) {
-  .type-grid {
-    width: 100%;
-    grid-template-columns: 1fr;
-  }
-
   .type-grid__name {
     font-size: var(--typeface-size, clamp(1.35rem, 1.8rem + 4.5vw, 2.7rem));
   }
