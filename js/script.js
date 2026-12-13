@@ -727,6 +727,23 @@ document.addEventListener("mouseout", (e) => {
   if (preview) preview.hidden = true;
 });
 
+// Websites index (websites.html only): shuffle .projects__item order on
+// every page load — same grid/sizing as before, just a different card in
+// each spot each time. Runs synchronously (script.js is loaded at the end
+// of body, after the list already exists) so the reorder happens before
+// first paint, ahead of the nth-child stagger reveal animation.
+{
+  const projectsList = document.querySelector(".projects__list");
+  if (projectsList) {
+    const items = Array.from(projectsList.querySelectorAll(".projects__item"));
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((item) => projectsList.appendChild(item));
+  }
+}
+
 // Graphics index (graphics.html only): hovering/focusing a .graphics-grid__item
 // shows its image(s) full-size in #graphics-preview, centered over the page —
 // one image via data-img, several via data-images="a.jpg,b.jpg,c.jpg".
