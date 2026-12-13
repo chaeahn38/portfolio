@@ -19,7 +19,7 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-15.jpg", w: 1600, h: 1254 },
   { file: "graphic-16.jpg", w: 1600, h: 861 },
   { file: "graphic-17.jpg", w: 1600, h: 1100 },
-  { file: "graphic-20.jpg", w: 1600, h: 1039 },
+  { file: "graphic-20.jpg", w: 1600, h: 1001 },
   { file: "graphic-21.jpg", w: 1144, h: 1600 },
   { file: "graphic-23.jpg", w: 1600, h: 1000 },
   { file: "graphic-24.jpg", w: 1135, h: 1600 },
@@ -27,14 +27,13 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-27.jpg", w: 1600, h: 1219 },
   { file: "graphic-28.jpg", w: 1600, h: 1224 },
   { file: "graphic-30.jpg", w: 1600, h: 1130 },
-  { file: "graphic-31.jpg", w: 1338, h: 1600 },
   { file: "graphic-33.jpg", w: 1049, h: 1600 },
   { file: "graphic-36.jpg", w: 1200, h: 1600 },
   { file: "graphic-38.jpg", w: 1600, h: 1066 },
   { file: "graphic-39.jpg", w: 1119, h: 1600 },
-  { file: "graphic-40.jpg", w: 614, h: 1600 },
+  { file: "graphic-40.jpg", w: 607, h: 1600 },
   { file: "graphic-41.jpg", w: 1160, h: 1600 },
-  { file: "graphic-42.jpg", w: 1309, h: 1600 },
+  { file: "graphic-42.jpg", w: 907, h: 1600 },
   { file: "graphic-43.jpg", w: 1600, h: 1156 },
   { file: "graphic-44.jpg", w: 1159, h: 1600 },
   { file: "graphic-46.jpg", w: 1150, h: 1600 },
@@ -43,7 +42,7 @@ const MOODBOARD_IMAGES = [
   { file: "graphic-50.jpg", w: 1135, h: 1600 },
   { file: "graphic-53.jpg", w: 1600, h: 1061 },
   { file: "graphic-55.jpg", w: 1280, h: 1600 },
-  { file: "graphic-56.jpg", w: 1600, h: 1066 },
+  { file: "graphic-56.jpg", w: 1600, h: 1063 },
   { file: "graphic-57.jpg", w: 988, h: 1600 },
   { file: "graphic-58.jpg", w: 1600, h: 1039 },
   { file: "graphic-59.jpg", w: 1600, h: 1218 },
@@ -95,6 +94,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const containerWidth = container.clientWidth;
     let height = Math.max(container.clientHeight, window.innerHeight * 0.6);
 
+    // One band per image, spanning the full container width edge to edge —
+    // band 0 starts at x: 0 and the last band ends at the container's
+    // right edge, so every run uses the whole width, left side included,
+    // instead of pure-random x sometimes leaving an edge empty by chance.
+    // Each item gets shuffled into a random band, then jitters inside it;
+    // an image wider than its own band is clamped back into bounds, which
+    // just means it leans against whichever edge its band is nearest.
+    const bandWidth = containerWidth / items.length;
     const order = items.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -102,15 +109,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const placed = [];
-    for (const i of order) {
+    order.forEach((i, band) => {
       const { width, height: h } = items[i];
+      const bandStart = band * bandWidth;
+      const jitterRange = Math.max(bandWidth - width, 0);
       const maxX = Math.max(containerWidth - width, 0);
       let attempts = 0;
       let x, y;
 
       while (true) {
         const maxY = Math.max(height - h, 0);
-        x = Math.random() * maxX;
+        x = Math.min(Math.max(bandStart + Math.random() * jitterRange, 0), maxX);
         y = Math.random() * maxY;
 
         const overlaps = placed.some(
@@ -133,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
       placed.push({ x, y, width, height: h });
       items[i].el.style.left = `${x}px`;
       items[i].el.style.top = `${y}px`;
-    }
+    });
 
     container.style.height = `${height}px`;
     items.forEach(({ el }) => {
