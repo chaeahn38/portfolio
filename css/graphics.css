@@ -1,99 +1,25 @@
 /* ==========================================================================
-   Index Grid
+   Moodboard — see js/graphics-moodboard.js, which picks 10 random images,
+   sizes and positions them (non-overlapping), and fades each in once placed.
    ========================================================================== */
 
-.graphics-grid {
-  display: grid;
-  /* As many ~10rem columns as fit, wrapping to a new row — same dense
-     index-grid behavior as the reference layout, without hardcoding a
-     column count that only suits one viewport width. */
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  gap: 1.5rem 1rem;
-  /* Stays above #graphics-preview, which is fixed over the whole page —
-     the grid (and its text) should never be covered by the floating
-     image behind it. */
+.graphics-moodboard {
   position: relative;
-  z-index: 1;
+  width: 100%;
+  min-height: 80vh;
 }
 
-.graphics-grid__item {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: "Actosk", monospace;
-  font-weight: 300;
-  font-size: 0.7rem;
-  line-height: 1.4;
-  color: var(--fg);
-}
-
-/* Hovering (or focusing, for keyboard/touch) a button dims its own text and
-   reveals its image in #graphics-preview — see the mouseover/mouseout
-   delegation in js/script.js. */
-.graphics-grid__item:hover,
-.graphics-grid__item:focus-visible {
-  background-color: #d0d0d070;
-}
-
-.graphics-grid__num {
-  margin-bottom: 0.3rem;
-}
-
-.graphics-grid__slide-num {
-  color: var(--tertiary-grey);
-}
-
-/* ==========================================================================
-   Centered Image Preview
-   ========================================================================== */
-
-.graphics-preview {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* The empty space around the image never intercepts clicks/hover — only
-     the image itself does (see below), to step through its own sequence. */
-  pointer-events: none;
+.graphics-moodboard__img {
+  position: absolute;
+  display: block;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.4s ease;
+  border: 1px solid var(--tertiary-grey);
+  background: #fff;
 }
-
-.graphics-preview.active {
-  opacity: 1;
-}
-
-.graphics-preview img {
-  max-width: 60vw;
-  max-height: 70vh;
-  object-fit: contain;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
 
 @media (max-width: 768px) {
-  .graphics-grid {
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-    gap: 1rem;
-  }
-
-  /* No hover on touch, but the click handler in js/script.js still fires on
-     tap — same centered-behind-the-grid preview as desktop, just a bit
-     bigger since the viewport itself is narrower. Nudged down from true
-     center so it sits lower on the page. */
-  .graphics-preview img {
-    max-width: 80vw;
-    max-height: 60vh;
-    margin-top: 10vh;
+  .graphics-moodboard {
+    min-height: 60vh;
   }
 }
