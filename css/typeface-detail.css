@@ -699,7 +699,12 @@ button:hover {
     display: none;
   }
 
-  .type-detail__scroll-top {
+  /* Matches body.scrolled-past-styles .type-detail__scroll-top's
+     specificity (not just .type-detail__scroll-top alone) — otherwise that
+     rule wins once scrolled past the styles slide and the button comes
+     back on mobile. */
+  .type-detail__scroll-top,
+  body.scrolled-past-styles .type-detail__scroll-top {
     display: none;
   }
 
