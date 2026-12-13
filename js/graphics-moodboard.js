@@ -56,7 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("graphics-moodboard");
   if (!container) return;
 
-  const COUNT = 20;
+  // Mobile is usually on a slower connection and a narrower viewport (so
+  // fewer images fit on screen anyway) — show less to keep the page load
+  // light there.
+  const COUNT = window.innerWidth <= 768 ? 8 : 20;
   const MIN_WIDTH = 120;
   const MAX_WIDTH = 420;
   // These stay small whenever they're picked, rather than sometimes
@@ -84,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     img.className = "graphics-moodboard__img";
     img.src = `/asset/graphics-moodboard/${pick.file}`;
     img.alt = "";
+    img.loading = "lazy";
     img.style.width = `${width}px`;
     img.style.height = `${height}px`;
     container.appendChild(img);
